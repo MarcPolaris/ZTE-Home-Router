@@ -1,0 +1,32 @@
+name: Reply to issue #1
+
+on:
+  push:
+    tags:
+      - 'reply-issue-1'
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  comment:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Post reply comment
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cat > /tmp/reply.md <<'EOF'
+          感谢实测反馈！问天 BE6800 Pro+（ZXSLC SR7310）已经补进 README 的「已实测机型」表格，固件版本和 Mesh 主机节点都标注了，谢谢帮项目补齐机型 👍
+
+          关于账号占用，说明一下原因：这是中兴固件本身的限制，路由器只允许极少量并发管理会话。集成每 5 秒轮询一次会占用一个会话；当会话被 Web 界面或手机 App 占满时，登录会返回 `e_exceed_max_user_preempt`，集成会自动踢掉最旧会话完成登录——用的是和 Web 界面登录相同的机制，副作用就是浏览器标签页可能被登出。固件没有提供绕过这个上限的接口，所以没法彻底消除。
+
+          目前可以缓解的两个办法：
+
+          1. 打开集成里的**暂停跟踪器**开关（纯本地开关，打开后完全停止访问路由器），再登录路由器 Web 界面，用完关掉即可；
+          2. 在集成配置里把**状态刷新间隔**从默认 5 秒调到 10～30 秒或更长，减少会话占用频率。
+
+          集成本身有自动重登和回读校验，被踢下线后会自行恢复，不影响 HA 里的实体状态。
+          EOF
+          gh issue comment 1 --repo "${{ github.repository }}" --body-file /tmp/reply.md
