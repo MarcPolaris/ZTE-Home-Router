@@ -13,11 +13,35 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Create GitHub Release
+      - name: Create or update GitHub Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release create "${GITHUB_REF_NAME}" \
-            --title "${GITHUB_REF_NAME} - ZTE Home Router" \
-            --generate-notes \
-            --verify-tag
+          cat > /tmp/release_notes.md <<'EOF'
+          ## v1.0.2
+
+          基于社区实测与逆向资料的查缺补漏版本，共新增 16 个传感器并增强设备跟踪属性。
+
+          ### 新增传感器（16 个，每台路由器）
+          - **WAN**：实时上行 / 下行速率、协商速率、接入设备总数
+          - **Mesh 漫游**：漫游阈值 2.4GHz / 5GHz（dBm）、老旧设备漫游
+          - **网络服务**：DMZ 主机、DDNS 状态、智能 QoS、端口转发规则数、家长控制设备数
+          - **系统**：Wi-Fi 频段优选、NTP 同步、路由器本地时间、固件发布日期
+
+          ### 设备跟踪增强
+          新增属性：`alias`（中兴智慧生活 App 备注名）、`ipv6` / `ipv6_gua`、`iface_type`、`last_connection`、`up_rate` / `down_rate`（实时速率）。
+
+          ### 支持机型
+          - 新增实测机型：**问天 BE6800 Pro+**（ZXSLC SR7310），感谢 [@jero7me](https://github.com/jero7me) 反馈
+          - 修正型号归属：**SR7115 = 晴天 BE5100 Pro+**（Mesh 主机）、**SR7110 = 巡天 BE5100 Pro+**（Mesh 从机）
+
+          ### 安装
+          HACS 添加自定义仓库 `https://github.com/MarcPolaris/ZTE-Home-Router`，类别选集成；或手动将 `custom_components/zte_router_hass` 复制到 HA 的 `config/custom_components/` 目录后重启。完整说明见 [README](https://github.com/MarcPolaris/ZTE-Home-Router#readme)。
+
+          > 本集成通过逆向 Vue Web 控制台实现，非官方项目，使用风险自负。
+          EOF
+          if gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then
+            gh release edit "${GITHUB_REF_NAME}" --title "${GITHUB_REF_NAME} - ZTE Home Router" --notes-file /tmp/release_notes.md
+          else
+            gh release create "${GITHUB_REF_NAME}" --title "${GITHUB_REF_NAME} - ZTE Home Router" --notes-file /tmp/release_notes.md --verify-tag
+          fi
