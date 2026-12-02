@@ -75,6 +75,8 @@ Any ZTE router whose web console speaks the same `?_type=vueData|hiddenData|vuej
 | **Network services** | DMZ host · DDNS status · Smart QoS · Port forwarding rules · Parental control devices |
 | **Diagnostic** | Model · Firmware version · Hardware version · Manufacturer · Serial number · Firmware release date · NTP sync · Router local time |
 
+> The firmware only provides the `vue_internet_advanced_rftimer_data` (hiddenData) endpoint for the Wi-Fi schedule, so it is currently a **read-only sensor**. Wi-Fi repeater (`wlan_link_data`) and Preamble Puncturing have no usable write endpoint in the tested firmware, so no switches are created for them.
+
 #### Button (1)
 
 | Button | Action |
@@ -242,7 +244,7 @@ logger:
 
 ### 适用范围与支持机型
 
-> **适用范围**：本集成针对中兴**家用 Wi-Fi 路由器**，理论上支持所有**双频 / Wi-Fi 6 / Wi-Fi 7 消费级路由**，如问天 BE7200 MAX、问天 BE7200 Pro+、问天 BE6800 Pro+、晴天 BE5100 Pro+、巡天 BE5100 Pro+、晴天 BE5100、巡天 BE5100、巡天 BE3600 Pro、巡天 BE3600 Pro 青云版、AX5400 Pro+、巡天 AX3000 Pro+、巡天 AX3000、晴天 AX3000 等，**需自行测试**。
+> **适用范围**：本集成针对中兴**家用 Wi-Fi 路由器**，理论上支持所有**双频 / Wi-Fi 6 / Wi-Fi 7 消费级路由**，如问天 BE7200 MAX、问天 BE7200 Pro+、晴天 BE5100、巡天 BE5100、巡天 BE3600 Pro、巡天 BE3600 Pro 青云版、AX5400 Pro+、巡天 AX3000 Pro+、巡天 AX3000、晴天 AX3000 等（已实测机型见下表），其他机型**需自行测试**。
 >
 > 中兴 **5G CPE** 机型（MC801A / MC888 / MC889 / G5 Ultra）请使用另一个项目 [Kajkac/ZTE-MC-Home-assistant-repo](https://github.com/Kajkac/ZTE-MC-Home-assistant-repo)。
 
@@ -327,8 +329,8 @@ logger:
 
 | 选项 | 默认值 | 范围 | 刷新内容 |
 | :-- | :-- | :-- | :-- |
-| 状态刷新间隔 | 5 秒 | 3–600 秒 | Wi-Fi、WAN、MU-MIMO——在路由器 Web 界面或手机 App 上改的开关，几秒内同步到 HA |
-| 完整刷新间隔 | 30 秒 | — | 设备列表、Mesh 拓扑、指示灯 / 自动重启 |
+| 状态刷新间隔 | 5 秒 | 3–600 秒 | Wi-Fi、WAN、MU-MIMO、终端详情（实时速率 / IPv6）——在路由器 Web 界面或手机 App 上改的状态，几秒内同步到 HA |
+| 完整刷新间隔 | 30 秒 | — | 设备列表、Mesh 拓扑、指示灯 / 自动重启、Mesh 漫游阈值、DMZ / DDNS / QoS / NTP 状态 |
 
 所有实体都挂在配置流程中注册的同一个设备下（唯一 ID = 路由器序列号），集成自带品牌图标，设备卡片显示 ZTE 标志。
 
