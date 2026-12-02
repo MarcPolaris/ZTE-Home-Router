@@ -2,8 +2,10 @@
 
 # ZTE Home Router
 
-**A Home Assistant integration for ZTE home Wi-Fi routers**
-中兴家用路由器 Home Assistant 集成
+**A first-class Home Assistant integration for ZTE home Wi-Fi routers**<br>
+**中兴家用路由器 · Home Assistant 原生集成**
+
+*Local-first · No cloud · No MQTT · No firmware modification*
 
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://github.com/hacs/integration)
 [![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2025.10%2B-41BDF5.svg)](https://www.home-assistant.io/)
@@ -20,16 +22,54 @@
 
 ## English
 
-Turn a ZTE consumer router into a first-class Home Assistant device: every connected client becomes a tracker, every radio and SSID becomes a switch, and WAN/Wi-Fi health is exposed as sensors — all over the local network, no cloud, no MQTT bridge, no router firmware modification.
+Turn a ZTE consumer router into a first-class Home Assistant device: every connected client becomes a tracker, every radio and SSID becomes a switch, and WAN/Wi-Fi health is exposed as sensors — all over the local network, with no cloud relay, no MQTT bridge and no firmware modification.
 
-The protocol was reverse-engineered from the ZTE Vue web console (`?_type=...&_tag=...` endpoints). Verified on **ZTE 巡天 BE5100 Pro+ (ZXSLC SR7110)** and **ZTE 晴天 BE5100 Pro+ (ZXSLC SR7115)**, firmware **V1.0.0.4B8.8000**, in a Mesh setup with a master and a slave node.
+The protocol was reverse-engineered from the ZTE Vue web console (`?_type=...&_tag=...` endpoints) and verified on **ZTE 巡天 BE5100 Pro+ (ZXSLC SR7110)** and **ZTE 晴天 BE5100 Pro+ (ZXSLC SR7115)**, firmware **V1.0.0.4B8.8000**, in a Mesh setup with master and slave nodes.
+
+### Contents
+
+| Section | What you'll find |
+| :-- | :-- |
+| [Supported models](#supported-models) | Verified hardware and how to test your own |
+| [Architecture](#architecture) | Data flow from the router API to HA entities |
+| [Highlights](#highlights) | What the integration can do |
+| [Entities](#entities) | 13 switches · 59 sensors · 1 button · per-client trackers |
+| [Installation](#installation) | HACS or manual install |
+| [Configuration](#configuration) | Connection settings and polling intervals |
+| [Automation examples](#automation-examples) | Ready-to-use YAML snippets |
+| [How it works](#how-it-works) | Session preemption, form writes and other internals |
+| [Troubleshooting](#troubleshooting) | Common symptoms and fixes |
+
+### Architecture
+
+```mermaid
+flowchart LR
+    R["ZTE router<br/>Vue web API"] -->|"login · CSRF · preempt"| C["zte_client.py"]
+    C -->|"5 s status · 30 s full"| D["DataUpdateCoordinator"]
+    D --> S["59 sensors"]
+    D --> W["13 switches"]
+    D --> T["device trackers"]
+    D --> B["1 button"]
+    S --> HA["Home Assistant"]
+    W --> HA
+    T --> HA
+    B --> HA
+    style R fill:#e8f4fd,stroke:#41BDF5
+    style C fill:#e8f4fd,stroke:#41BDF5
+    style D fill:#e8f4fd,stroke:#41BDF5
+    style HA fill:#e8f4fd,stroke:#41BDF5
+```
+
+> All traffic stays on your LAN. The integration talks to the router's own web console — the same endpoints the browser and the ZTE app use.
 
 ### Highlights
 
-- **Presence that actually works** — one `device_tracker` per LAN/Wi-Fi client, with IP, hostname, link type, band, RSSI, guest flag, parent mesh node and per-device traffic.
-- **Full Wi-Fi control** — dual-band sync, MLO, per-band on/off, SSID hiding, guest networks, and the Wi-Fi 5 compatibility network (master + per-band).
-- **Two-speed polling** — Wi-Fi/WAN state every 5 s, device list and topology every 30 s; both configurable.
-- **Zero router traffic on demand** — a local-only *Pause tracker* switch stops polling completely so the integration never fights your browser session.
+| | |
+| :--: | :--: |
+| **📍 Presence that works** | One `device_tracker` per LAN/Wi-Fi client, with IP, hostname, link type, band, RSSI, guest flag, parent mesh node and per-device traffic. |
+| **🎛 Full Wi-Fi control** | Dual-band sync, MLO, per-band on/off, SSID hiding, guest networks and the Wi-Fi 5 compatibility network (master + per-band). |
+| **⚡ Two-speed polling** | Wi-Fi/WAN state every 5 s, device list and topology every 30 s; both configurable. |
+| **🔕 Quiet on demand** | A local-only *Pause tracker* switch stops polling completely so the integration never fights your browser session. |
 
 ### Supported models
 
@@ -235,12 +275,50 @@ logger:
 
 协议逆向自中兴 Vue Web 管理界面的 `?_type=...&_tag=...` 接口。已在 **ZTE 巡天 BE5100 Pro+（ZXSLC SR7110）** 和 **ZTE 晴天 BE5100 Pro+（ZXSLC SR7115）**、固件 **V1.0.0.4B8.8000**（Mesh 主机 + 从机）上实测通过。
 
+### 目录
+
+| 章节 | 内容 |
+| :-- | :-- |
+| [适用范围与支持机型](#适用范围与支持机型) | 已实测硬件，以及如何测试自己的机型 |
+| [架构](#架构) | 从路由器接口到 HA 实体的数据流 |
+| [亮点](#亮点) | 这个集成能做什么 |
+| [实体清单](#实体清单) | 13 开关 · 59 传感器 · 1 按钮 · 每终端跟踪实体 |
+| [安装](#安装) | HACS 或手动安装 |
+| [配置](#配置) | 连接参数与轮询间隔 |
+| [自动化示例](#自动化示例) | 开箱即用的 YAML 片段 |
+| [工作原理与注意事项](#工作原理与注意事项) | 会话抢占、表单提交等内部机制 |
+| [常见问题](#常见问题) | 常见现象与处理办法 |
+
+### 架构
+
+```mermaid
+flowchart LR
+    R["中兴路由器<br/>Vue Web 接口"] -->|"登录 · CSRF · 抢占"| C["zte_client.py"]
+    C -->|"5 秒状态 · 30 秒全量"| D["DataUpdateCoordinator"]
+    D --> S["59 个传感器"]
+    D --> W["13 个开关"]
+    D --> T["设备跟踪实体"]
+    D --> B["1 个按钮"]
+    S --> HA["Home Assistant"]
+    W --> HA
+    T --> HA
+    B --> HA
+    style R fill:#e8f4fd,stroke:#41BDF5
+    style C fill:#e8f4fd,stroke:#41BDF5
+    style D fill:#e8f4fd,stroke:#41BDF5
+    style HA fill:#e8f4fd,stroke:#41BDF5
+```
+
+> 所有通信仅发生在局域网内；集成访问的是路由器自带 Web 管理界面——和浏览器、中兴 App 用的是同一批接口。
+
 ### 亮点
 
-- **靠谱的在网状态** —— 每个 LAN / Wi-Fi 终端一个 `device_tracker`，带 IP、主机名、接入方式、频段、RSSI、是否访客、上级 Mesh 节点和上下行流量。
-- **完整的 Wi-Fi 控制** —— 双频合一、MLO、分频开关、隐藏 SSID、访客网络，以及 Wi-Fi 5 兼容网络（总开关 + 分频）。
-- **两档轮询** —— Wi-Fi / WAN 状态 5 秒一次，设备列表与拓扑 30 秒一次，两档都可调。
-- **随时零打扰** —— *暂停跟踪器* 是纯本地开关，打开后完全停止访问路由器，不会和你的浏览器抢管理会话。
+| | |
+| :--: | :--: |
+| **📍 靠谱的在网状态** | 每个 LAN / Wi-Fi 终端一个 `device_tracker`，带 IP、主机名、接入方式、频段、RSSI、是否访客、上级 Mesh 节点和上下行流量。 |
+| **🎛 完整的 Wi-Fi 控制** | 双频合一、MLO、分频开关、隐藏 SSID、访客网络，以及 Wi-Fi 5 兼容网络（总开关 + 分频）。 |
+| **⚡ 两档轮询** | Wi-Fi / WAN 状态 5 秒一次，设备列表与拓扑 30 秒一次，两档都可调。 |
+| **🔕 随时零打扰** | *暂停跟踪器* 是纯本地开关，打开后完全停止访问路由器，不会和你的浏览器抢管理会话。 |
 
 ### 适用范围与支持机型
 
