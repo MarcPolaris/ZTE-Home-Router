@@ -22,7 +22,7 @@
 
 Turn a ZTE consumer router into a first-class Home Assistant device: every connected client becomes a tracker, every radio and SSID becomes a switch, and WAN/Wi-Fi health is exposed as sensors — all over the local network, no cloud, no MQTT bridge, no router firmware modification.
 
-The protocol was reverse-engineered from the ZTE Vue web console (`?_type=...&_tag=...` endpoints). Verified on **ZTE 巡天 BE5100 Pro+ (ZXSLC SR7110 / SR7115)**, firmware **V1.0.0.4B8.8000**, in a Mesh setup with a master and a slave node.
+The protocol was reverse-engineered from the ZTE Vue web console (`?_type=...&_tag=...` endpoints). Verified on **ZTE 巡天 BE5100 Pro+ (ZXSLC SR7110)** and **ZTE 晴天 BE5100 Pro+ (ZXSLC SR7115)**, firmware **V1.0.0.4B8.8000**, in a Mesh setup with a master and a slave node.
 
 ### Highlights
 
@@ -37,8 +37,8 @@ The protocol was reverse-engineered from the ZTE Vue web console (`?_type=...&_t
 
 | Status | Models |
 | :-- | :-- |
-| ✅ **Verified** | 巡天 BE5100 Pro+ (ZXSLC SR7110 / SR7115), firmware V1.0.0.4B8.8000, Mesh master + slave · 问天 BE6800 Pro+ (ZXSLC SR7310), firmware V1.0.0.4B8.8000, master node (reported via [issue #1](https://github.com/MarcPolaris/ZTE-Home-Router/issues/1)) |
-| 🧪 **Expected to work** (community testing needed) | 问天 BE7200 MAX · 问天 BE7200 Pro+ · 晴天 BE5100 Pro+ · 晴天 BE5100 · 巡天 BE5100 · 巡天 BE3600 Pro · 巡天 BE3600 Pro 青云版 · AX5400 Pro+ · 巡天 AX3000 Pro+ · 巡天 AX3000 · 晴天 AX3000 |
+| ✅ **Verified** | 巡天 BE5100 Pro+ (ZXSLC SR7110), firmware V1.0.0.4B8.8000, Mesh slave · 晴天 BE5100 Pro+ (ZXSLC SR7115), firmware V1.0.0.4B8.8000, Mesh master · 问天 BE6800 Pro+ (ZXSLC SR7310), firmware V1.0.0.4B8.8000, master node (reported via [issue #1](https://github.com/MarcPolaris/ZTE-Home-Router/issues/1)) |
+| 🧪 **Expected to work** (community testing needed) | 问天 BE7200 MAX · 问天 BE7200 Pro+ · 晴天 BE5100 · 巡天 BE5100 · 巡天 BE3600 Pro · 巡天 BE3600 Pro 青云版 · AX5400 Pro+ · 巡天 AX3000 Pro+ · 巡天 AX3000 · 晴天 AX3000 |
 
 Any ZTE router whose web console speaks the same `?_type=vueData|hiddenData|vuejsonData&_tag=...` API (Vue-based admin page) should work — that covers most Wi-Fi 6/7 models from 2022 onwards. Some features degrade gracefully: the MU-MIMO switch only appears when the router exposes the Wi-Fi 7 special-features endpoint. If your model works, please [open an issue](https://github.com/MarcPolaris/ZTE-Home-Router/issues) and report it — the table grows from user reports.
 
@@ -231,7 +231,7 @@ logger:
 
 把一台中兴家用路由器变成 Home Assistant 里的一等公民：每个连网终端变成跟踪实体，每个射频和 SSID 变成开关，WAN / Wi-Fi 健康状况变成传感器。全程走局域网，不经过云端，不搭 MQTT 桥，也不改路由器固件。
 
-协议逆向自中兴 Vue Web 管理界面的 `?_type=...&_tag=...` 接口。已在 **ZTE 巡天 BE5100 Pro+（ZXSLC SR7110 / SR7115）**、固件 **V1.0.0.4B8.8000**（Mesh 主机 + 从机）上实测通过。
+协议逆向自中兴 Vue Web 管理界面的 `?_type=...&_tag=...` 接口。已在 **ZTE 巡天 BE5100 Pro+（ZXSLC SR7110）** 和 **ZTE 晴天 BE5100 Pro+（ZXSLC SR7115）**、固件 **V1.0.0.4B8.8000**（Mesh 主机 + 从机）上实测通过。
 
 ### 亮点
 
@@ -248,8 +248,8 @@ logger:
 
 | 状态 | 机型 |
 | :-- | :-- |
-| ✅ **已实测** | 巡天 BE5100 Pro+（ZXSLC SR7110 / SR7115），固件 V1.0.0.4B8.8000，Mesh 主机 + 从机 · 问天 BE6800 Pro+（ZXSLC SR7310），固件 V1.0.0.4B8.8000，Mesh 主机（[issue #1](https://github.com/MarcPolaris/ZTE-Home-Router/issues/1) 用户实测） |
-| 🧪 **理论支持，待验证** | 问天 BE7200 MAX · 问天 BE7200 Pro+ · 晴天 BE5100 Pro+ · 晴天 BE5100 · 巡天 BE5100 · 巡天 BE3600 Pro · 巡天 BE3600 Pro 青云版 · AX5400 Pro+ · 巡天 AX3000 Pro+ · 巡天 AX3000 · 晴天 AX3000 |
+| ✅ **已实测** | 巡天 BE5100 Pro+（ZXSLC SR7110），固件 V1.0.0.4B8.8000，Mesh 从机 · 晴天 BE5100 Pro+（ZXSLC SR7115），固件 V1.0.0.4B8.8000，Mesh 主机 · 问天 BE6800 Pro+（ZXSLC SR7310），固件 V1.0.0.4B8.8000，Mesh 主机（[issue #1](https://github.com/MarcPolaris/ZTE-Home-Router/issues/1) 用户实测） |
+| 🧪 **理论支持，待验证** | 问天 BE7200 MAX · 问天 BE7200 Pro+ · 晴天 BE5100 · 巡天 BE5100 · 巡天 BE3600 Pro · 巡天 BE3600 Pro 青云版 · AX5400 Pro+ · 巡天 AX3000 Pro+ · 巡天 AX3000 · 晴天 AX3000 |
 
 判断标准很简单：只要路由器管理页面是 Vue 架构、接口形如 `?_type=vueData|hiddenData|vuejsonData&_tag=...`，基本都能用（2022 年之后的 Wi-Fi 6 / Wi-Fi 7 机型大多如此）。部分功能会按机型自动降级——例如 MU-MIMO 开关只在路由器提供 Wi-Fi 7 高级特性接口时才创建。**测过能用欢迎[提 issue](https://github.com/MarcPolaris/ZTE-Home-Router/issues)告诉我型号，我把表补上。**
 
