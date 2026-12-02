@@ -40,8 +40,7 @@ jobs:
 
           > 本集成通过逆向 Vue Web 控制台实现，非官方项目，使用风险自负。
           EOF
-          if gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then
-            gh release edit "${GITHUB_REF_NAME}" --title "${GITHUB_REF_NAME} - ZTE Home Router" --notes-file /tmp/release_notes.md
-          else
-            gh release create "${GITHUB_REF_NAME}" --title "${GITHUB_REF_NAME} - ZTE Home Router" --notes-file /tmp/release_notes.md --verify-tag
-          fi
+          gh release create "${GITHUB_REF_NAME}" \
+            --title "${GITHUB_REF_NAME} - ZTE Home Router" \
+            --notes-file /tmp/release_notes.md \
+            --verify-tag
