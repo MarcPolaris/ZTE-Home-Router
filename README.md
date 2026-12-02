@@ -3,7 +3,7 @@
 # ZTE Home Router
 
 **A first-class Home Assistant integration for ZTE home Wi-Fi routers**<br>
-**中兴家用路由器 · Home Assistant 原生集成**
+**中兴家用路由器 · Home Assistant 深度集成**
 
 *Local-first · No cloud · No MQTT · No firmware modification*
 
@@ -277,7 +277,7 @@ logger:
 
 ## 简体中文
 
-把一台中兴家用路由器变成 Home Assistant 里的一等公民：每个连网终端变成跟踪实体，每个射频和 SSID 变成开关，WAN / Wi-Fi 健康状况变成传感器。全程走局域网，不经过云端，不搭 MQTT 桥，也不改路由器固件。
+让一台中兴家用路由器在 Home Assistant 里成为功能完备的设备：每个连网终端变成跟踪实体，每个射频和 SSID 变成开关，WAN / Wi-Fi 健康状况变成传感器。全程走局域网，不经过云端，不搭 MQTT 桥，也不改路由器固件。
 
 协议逆向自中兴 Vue Web 管理界面的 `?_type=...&_tag=...` 接口。已在 **ZTE 巡天 BE5100 Pro+（ZXSLC SR7110）** 和 **ZTE 晴天 BE5100 Pro+（ZXSLC SR7115）**、固件 **V1.0.0.4B8.8000**（Mesh 主机 + 从机）上实测通过。
 
