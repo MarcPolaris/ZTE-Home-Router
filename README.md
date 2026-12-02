@@ -75,10 +75,17 @@ flowchart LR
 
 > **Scope**: this integration targets ZTE **home Wi-Fi routers** — dual-band, Wi-Fi 6 / Wi-Fi 7 consumer routers. ZTE **5G CPE** models (MC801A / MC888 / MC889 / G5 Ultra) are covered by a different project, [Kajkac/ZTE-MC-Home-assistant-repo](https://github.com/Kajkac/ZTE-MC-Home-assistant-repo).
 
-| Status | Models |
-| :-- | :-- |
-| ✅ **Verified** | 巡天 BE5100 Pro+ (ZXSLC SR7110), firmware V1.0.0.4B8.8000, Mesh slave · 晴天 BE5100 Pro+ (ZXSLC SR7115), firmware V1.0.0.4B8.8000, Mesh master · 问天 BE6800 Pro+ (ZXSLC SR7310), firmware V1.0.0.4B8.8000, master node (reported via [issue #1](https://github.com/MarcPolaris/ZTE-Home-Router/issues/1)) |
-| 🧪 **Expected to work** (community testing needed) | 问天 BE7200 MAX · 问天 BE7200 Pro+ · 晴天 BE5100 · 巡天 BE5100 · 巡天 BE3600 Pro · 巡天 BE3600 Pro 青云版 · AX5400 Pro+ · 巡天 AX3000 Pro+ · 巡天 AX3000 · 晴天 AX3000 |
+**✅ Verified**
+
+| Model | Hardware model | Firmware | Mesh slave | Mesh master |
+| :-- | :-- | :-- | :--: | :--: |
+| 巡天 BE5100 Pro+ | ZXSLC SR7110 | V1.0.0.4B8.8000 | ✅ | — |
+| 晴天 BE5100 Pro+ | ZXSLC SR7115 | V1.0.0.4B8.8000 | — | ✅ |
+| 问天 BE6800 Pro+ | ZXSLC SR7310 | V1.0.0.4B8.8000 | — | ✅ |
+
+> 问天 BE6800 Pro+ was reported by a user in [issue #1](https://github.com/MarcPolaris/ZTE-Home-Router/issues/1).
+
+**🧪 Expected to work** (community testing needed): 问天 BE7200 MAX · 问天 BE7200 Pro+ · 晴天 BE5100 · 巡天 BE5100 · 巡天 BE3600 Pro · 巡天 BE3600 Pro 青云版 · AX5400 Pro+ · 巡天 AX3000 Pro+ · 巡天 AX3000 · 晴天 AX3000
 
 Any ZTE router whose web console speaks the same `?_type=vueData|hiddenData|vuejsonData&_tag=...` API (Vue-based admin page) should work — that covers most Wi-Fi 6/7 models from 2022 onwards. Some features degrade gracefully: the MU-MIMO switch only appears when the router exposes the Wi-Fi 7 special-features endpoint. If your model works, please [open an issue](https://github.com/MarcPolaris/ZTE-Home-Router/issues) and report it — the table grows from user reports.
 
@@ -326,10 +333,17 @@ flowchart LR
 >
 > 中兴 **5G CPE** 机型（MC801A / MC888 / MC889 / G5 Ultra）请使用另一个项目 [Kajkac/ZTE-MC-Home-assistant-repo](https://github.com/Kajkac/ZTE-MC-Home-assistant-repo)。
 
-| 状态 | 机型 |
-| :-- | :-- |
-| ✅ **已实测** | 巡天 BE5100 Pro+（ZXSLC SR7110），固件 V1.0.0.4B8.8000，Mesh 从机 · 晴天 BE5100 Pro+（ZXSLC SR7115），固件 V1.0.0.4B8.8000，Mesh 主机 · 问天 BE6800 Pro+（ZXSLC SR7310），固件 V1.0.0.4B8.8000，Mesh 主机（[issue #1](https://github.com/MarcPolaris/ZTE-Home-Router/issues/1) 用户实测） |
-| 🧪 **理论支持，待验证** | 问天 BE7200 MAX · 问天 BE7200 Pro+ · 晴天 BE5100 · 巡天 BE5100 · 巡天 BE3600 Pro · 巡天 BE3600 Pro 青云版 · AX5400 Pro+ · 巡天 AX3000 Pro+ · 巡天 AX3000 · 晴天 AX3000 |
+**✅ 已实测**
+
+| 机型 | 型号 | 固件 | Mesh 从机 | Mesh 主机 |
+| :-- | :-- | :-- | :--: | :--: |
+| 巡天 BE5100 Pro+ | ZXSLC SR7110 | V1.0.0.4B8.8000 | ✅ | — |
+| 晴天 BE5100 Pro+ | ZXSLC SR7115 | V1.0.0.4B8.8000 | — | ✅ |
+| 问天 BE6800 Pro+ | ZXSLC SR7310 | V1.0.0.4B8.8000 | — | ✅ |
+
+> 问天 BE6800 Pro+ 由用户通过 [issue #1](https://github.com/MarcPolaris/ZTE-Home-Router/issues/1) 反馈实测。
+
+**🧪 理论支持，待验证**：问天 BE7200 MAX · 问天 BE7200 Pro+ · 晴天 BE5100 · 巡天 BE5100 · 巡天 BE3600 Pro · 巡天 BE3600 Pro 青云版 · AX5400 Pro+ · 巡天 AX3000 Pro+ · 巡天 AX3000 · 晴天 AX3000
 
 判断标准很简单：只要路由器管理页面是 Vue 架构、接口形如 `?_type=vueData|hiddenData|vuejsonData&_tag=...`，基本都能用（2022 年之后的 Wi-Fi 6 / Wi-Fi 7 机型大多如此）。部分功能会按机型自动降级——例如 MU-MIMO 开关只在路由器提供 Wi-Fi 7 高级特性接口时才创建。**测过能用欢迎[提 issue](https://github.com/MarcPolaris/ZTE-Home-Router/issues)告诉我型号，我把表补上。**
 
