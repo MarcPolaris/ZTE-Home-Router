@@ -28,7 +28,7 @@ The protocol was reverse-engineered from the ZTE Vue web console (`?_type=...&_t
 
 ### Contents
 
-| Section | What you'll find |
+| <div align="center">Section</div> | <div align="center">What you'll find</div> |
 | :-- | :-- |
 | [Supported models](#supported-models) | Verified hardware and how to test your own |
 | [Architecture](#architecture) | Data flow from the router API to HA entities |
@@ -77,7 +77,7 @@ flowchart LR
 
 **✅ Verified**
 
-| Model | Hardware model | Firmware | Mesh slave | Mesh master |
+| <div align="center">Model</div> | <div align="center">Hardware model</div> | <div align="center">Firmware</div> | <div align="center">Mesh slave</div> | <div align="center">Mesh master</div> |
 | :-- | :-- | :-- | :--: | :--: |
 | 巡天 BE5100 Pro+ | ZXSLC SR7110 | V1.0.0.4B8.8000 | ✅ | — |
 | 晴天 BE5100 Pro+ | ZXSLC SR7115 | V1.0.0.4B8.8000 | — | ✅ |
@@ -93,7 +93,7 @@ Any ZTE router whose web console speaks the same `?_type=vueData|hiddenData|vuej
 
 #### Switches (13)
 
-| Switch | Underlying field | Notes |
+| <div align="center">Switch</div> | <div align="center">Underlying field</div> | <div align="center">Notes</div> |
 | :-- | :-- | :-- |
 | Wi-Fi dual band sync | `DualBandSync` | Merges 2.4 / 5 GHz into one SSID |
 | Wi-Fi MLO aggregation | `MLOEnable` | Wi-Fi 7 multi-link operation; **mutually exclusive** with dual-band sync |
@@ -103,13 +103,13 @@ Any ZTE router whose web console speaks the same `?_type=vueData|hiddenData|vuej
 | Wi-Fi 5 compatibility network | `ForceWiFi` | Master switch of the compatibility network |
 | Wi-Fi 5 compatibility network 2.4GHz / 5GHz | `AP3` / `AP7` `Enable` | Per-band switches, independent of the master switch |
 | MU-MIMO | Wi-Fi 7 special features | Created only when the endpoint exists |
-| Pause tracker | *local only* | Stops all polling; entities freeze at their last state |
+| Pause tracker | local only | Stops all polling; entities freeze at their last state |
 
 > **How the compatibility network behaves.** On the router page there is one master switch and two band switches, all independent. A firmware quirk: after the master switch is turned off, both band switches stay "on" internally (the SSIDs are simply not broadcast), and turning the master back on restores them. To avoid a misleading "master off, bands still on" state, the two band switches in Home Assistant show the **effective** state (`master on AND band on`): with the master off they read *off*, and turning either band on automatically turns the master on. Turning the master on while both bands are off turns both bands on.
 
 #### Sensors (59)
 
-| Group | Entities |
+| <div align="center">Group</div> | <div align="center">Entities</div> |
 | :-- | :-- |
 | **System** | Uptime · Working mode · Mesh status · LED indicator · Auto restart · Connected devices · Access devices total |
 | **WAN** | Connection status · Connection type · IP address · Gateway · MAC · DNS servers · Uptime · Dual WAN · Received / Sent traffic · IPv6 status / address / LLA / gateway · **Live up / down rate** · **Negotiated speed** |
@@ -126,7 +126,7 @@ Any ZTE router whose web console speaks the same `?_type=vueData|hiddenData|vuej
 
 #### Button (1)
 
-| Button | Action |
+| <div align="center">Button</div> | <div align="center">Action</div> |
 | :-- | :-- |
 | Reboot | Reboots the router |
 
@@ -152,7 +152,7 @@ Copy `custom_components/zte_router_hass` into your HA `config/custom_components/
 
 **Settings → Devices & Services → Add Integration → ZTE Home Router**
 
-| Option | Default | Description |
+| <div align="center">Option</div> | <div align="center">Default</div> | <div align="center">Description</div> |
 | :-- | :-- | :-- |
 | Host | `192.168.2.1` | Router IP address |
 | Username | `admin` | Web console username |
@@ -161,7 +161,7 @@ Copy `custom_components/zte_router_hass` into your HA `config/custom_components/
 
 After setup, open **Configure** on the integration to tune polling:
 
-| Option | Default | Range | What it refreshes |
+| <div align="center">Option</div> | <div align="center">Default</div> | <div align="center">Range</div> | <div align="center">What it refreshes</div> |
 | :-- | :-- | :-- | :-- |
 | Status interval | 5 s | 3–600 s | Wi-Fi, WAN, MU-MIMO, client detail (rates/IPv6) — state changed in the router UI or the ZTE app shows up here within seconds |
 | Full interval | 30 s | — | Device list, mesh topology, LED / auto-restart, mesh roaming thresholds, DMZ / DDNS / QoS / NTP status |
@@ -221,7 +221,7 @@ script:
 
 ### How it works
 
-| Topic | Behaviour |
+| <div align="center">Topic</div> | <div align="center">Behaviour</div> |
 | :-- | :-- |
 | **Admin session preemption** | ZTE routers allow very few concurrent admin sessions. When all are taken, the integration *kicks the oldest* session to log in — this can sign out a browser tab that is logged into the router. Use *Pause tracker* if that is a problem. |
 | **Switches submit the whole form** | Toggling any main Wi-Fi switch re-submits the complete Wi-Fi configuration (SSIDs, security, power). Do not edit Wi-Fi settings in the web console and in HA at the same time. |
@@ -234,7 +234,7 @@ script:
 
 ### Troubleshooting
 
-| Symptom | Cause | Fix |
+| <div align="center">Symptom</div> | <div align="center">Cause</div> | <div align="center">Fix</div> |
 | :-- | :-- | :-- |
 | Entities intermittently show *unavailable* | A poll round failed (session taken by the router UI or the app) | Raise the status interval to 10–30 s, or turn on *Pause tracker* while you use the web console |
 | A switch action fails with `-1452` | Session/page expired, or the radio restart invalidated it after a write | Retry once — the integration verifies by re-reading state. If it persists, pause polling and retry |
@@ -283,7 +283,7 @@ logger:
 
 ### 目录
 
-| 章节 | 内容 |
+| <div align="center">章节</div> | <div align="center">内容</div> |
 | :-- | :-- |
 | [适用范围与支持机型](#适用范围与支持机型) | 已实测硬件，以及如何测试自己的机型 |
 | [架构](#架构) | 从路由器接口到 HA 实体的数据流 |
@@ -334,7 +334,7 @@ flowchart LR
 
 **✅ 已实测**
 
-| 机型 | 型号 | 固件 | Mesh 从机 | Mesh 主机 |
+| <div align="center">机型</div> | <div align="center">型号</div> | <div align="center">固件</div> | <div align="center">Mesh 从机</div> | <div align="center">Mesh 主机</div> |
 | :-- | :-- | :-- | :--: | :--: |
 | 巡天 BE5100 Pro+ | ZXSLC SR7110 | V1.0.0.4B8.8000 | ✅ | — |
 | 晴天 BE5100 Pro+ | ZXSLC SR7115 | V1.0.0.4B8.8000 | — | ✅ |
@@ -350,7 +350,7 @@ flowchart LR
 
 #### 开关（13 个）
 
-| 开关 | 对应字段 | 说明 |
+| <div align="center">开关</div> | <div align="center">对应字段</div> | <div align="center">说明</div> |
 | :-- | :-- | :-- |
 | Wi-Fi 双频合一 | `DualBandSync` | 2.4 / 5GHz 合并为同一 SSID |
 | Wi-Fi 频段聚合 (MLO) | `MLOEnable` | Wi-Fi 7 多链路聚合；与双频合一**互斥** |
@@ -360,13 +360,13 @@ flowchart LR
 | Wi-Fi 5 兼容网络 | `ForceWiFi` | 兼容网络**总开关** |
 | Wi-Fi 5 兼容网络 2.4GHz / 5GHz | `AP3` / `AP7` 的 `Enable` | 分频开关，与总开关相互独立 |
 | MU-MIMO | Wi-Fi 7 高级特性 | 仅当接口存在时创建 |
-| 暂停跟踪器 | *纯本地* | 停止全部轮询，实体保持最后状态 |
+| 暂停跟踪器 | 纯本地 | 停止全部轮询，实体保持最后状态 |
 
 > **兼容网络的显示逻辑**：路由器页面上是「1 个总开关 + 2 个频段开关」，三者互相独立。固件有个特性：总开关关掉后，两个频段的 `Enable` 在底层仍是开的（只是不广播 SSID），重新打开总开关即原样恢复。为避免 HA 里出现「总开关关了、频段还显示开」的误导，两个频段开关显示的是**生效状态**（总开关开 **且** 该频段开）：总开关关闭时频段开关显示为关；此时打开任一频段会自动把总开关一起打开；总开关打开时若两个频段都关着，会自动把两个频段一起打开。
 
 #### 传感器（59 个）
 
-| 分组 | 实体 |
+| <div align="center">分组</div> | <div align="center">实体</div> |
 | :-- | :-- |
 | **系统** | 运行时间 · 工作模式 · Mesh 组网 · 指示灯 · 自动重启 · 连接设备数 · 接入设备总数 |
 | **WAN** | 连接状态 · 连接类型 · IP 地址 · 网关 · MAC · DNS 服务器 · 连接时长 · 双 WAN · 接收 / 发送流量 · IPv6 状态 / 地址 / LLA / 网关 · **实时上行 / 下行速率** · **协商速率** |
@@ -383,7 +383,7 @@ flowchart LR
 
 #### 按钮（1 个）
 
-| 按钮 | 动作 |
+| <div align="center">按钮</div> | <div align="center">动作</div> |
 | :-- | :-- |
 | 重启路由器 | 重启路由器 |
 
@@ -409,7 +409,7 @@ flowchart LR
 
 **设置 → 设备与服务 → 添加集成 → ZTE Home Router**
 
-| 配置项 | 默认值 | 说明 |
+| <div align="center">配置项</div> | <div align="center">默认值</div> | <div align="center">说明</div> |
 | :-- | :-- | :-- |
 | 主机地址 | `192.168.2.1` | 路由器 IP |
 | 用户名 | `admin` | Web 管理用户名 |
@@ -418,7 +418,7 @@ flowchart LR
 
 配置完成后可在集成的 **配置** 中调整轮询：
 
-| 选项 | 默认值 | 范围 | 刷新内容 |
+| <div align="center">选项</div> | <div align="center">默认值</div> | <div align="center">范围</div> | <div align="center">刷新内容</div> |
 | :-- | :-- | :-- | :-- |
 | 状态刷新间隔 | 5 秒 | 3–600 秒 | Wi-Fi、WAN、MU-MIMO、终端详情（实时速率 / IPv6）——在路由器 Web 界面或手机 App 上改的状态，几秒内同步到 HA |
 | 完整刷新间隔 | 30 秒 | — | 设备列表、Mesh 拓扑、指示灯 / 自动重启、Mesh 漫游阈值、DMZ / DDNS / QoS / NTP 状态 |
@@ -478,7 +478,7 @@ script:
 
 ### 工作原理与注意事项
 
-| 主题 | 说明 |
+| <div align="center">主题</div> | <div align="center">说明</div> |
 | :-- | :-- |
 | **管理员会话抢占** | 中兴路由器允许的并发管理会话很少。会话占满时，集成会自动**踢掉最旧的会话**完成登录——这可能导致已登录路由器的浏览器标签页被登出。介意就用*暂停跟踪器*。 |
 | **开关会提交完整表单** | 切换任意主 Wi-Fi 开关都会重新提交整个 Wi-Fi 配置（SSID、加密、功率等）。请勿同时在 Web 界面和 HA 里改 Wi-Fi 设置。 |
@@ -491,7 +491,7 @@ script:
 
 ### 常见问题
 
-| 现象 | 原因 | 处理 |
+| <div align="center">现象</div> | <div align="center">原因</div> | <div align="center">处理</div> |
 | :-- | :-- | :-- |
 | 实体偶尔显示*不可用* | 某一轮轮询失败（会话被 Web 界面或手机 App 占用） | 把状态刷新间隔调到 10–30 秒，或用网页端时打开*暂停跟踪器* |
 | 开关操作报 `-1452` | 会话 / 页面过期，或射频重启让写操作后失效 | 重试一次即可（集成会回读校验）；持续失败就先暂停轮询再操作 |
