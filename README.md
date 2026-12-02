@@ -220,8 +220,10 @@ logger:
 ### Credits & disclaimer
 
 - Inspired by [juacas/zte_tracker](https://github.com/juacas/zte_tracker) (device tracking for ZTE routers). This project started when I wanted Wi-Fi control and WAN monitoring on top of tracking.
+- Thanks to [jero7me](https://github.com/jero7me) and everyone who reported tested models in [issues](https://github.com/MarcPolaris/ZTE-Home-Router/issues) — the supported-model table is built from your reports.
 - 5G CPE owners: see [Kajkac/ZTE-MC-Home-assistant-repo](https://github.com/Kajkac/ZTE-MC-Home-assistant-repo).
-- Unofficial and not affiliated with ZTE. The protocol is undocumented and may change with firmware updates — use at your own risk.
+- Unofficial and not affiliated with or endorsed by ZTE; trademarks belong to their respective owners. No official support is provided.
+- The protocol is undocumented and may break after a firmware update. Admin session preemption can sign out other sessions, and writing settings from HA and the web console at the same time can overwrite each other — keep a configuration backup and use at your own risk.
 
 ---
 
@@ -431,8 +433,10 @@ logger:
 ### 致谢与免责
 
 - 灵感来自 [juacas/zte_tracker](https://github.com/juacas/zte_tracker)（中兴路由器设备跟踪）。本项目最初只是想在其基础上补上 Wi-Fi 控制与 WAN 监控。
+- 感谢 [jero7me](https://github.com/jero7me) 及所有在 [issue](https://github.com/MarcPolaris/ZTE-Home-Router/issues) 里反馈实测机型的朋友——支持机型表就是靠大家补起来的。
 - 5G CPE 用户请看 [Kajkac/ZTE-MC-Home-assistant-repo](https://github.com/Kajkac/ZTE-MC-Home-assistant-repo)。
-- 本项目为非官方项目，与中兴通讯无关。协议未公开，可能随固件升级失效，使用风险自负。
+- 本项目为非官方项目，与中兴通讯无关，也未获其背书；商标归各自所有者所有，不提供官方支持。
+- 协议未公开，固件升级后可能失效；管理员会话抢占可能导致其他登录掉线，HA 与 Web 界面同时改设置也可能互相覆盖。请自行备份路由器配置，使用风险自负。
 
 ---
 
