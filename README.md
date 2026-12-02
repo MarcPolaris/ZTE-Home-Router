@@ -240,7 +240,6 @@ script:
 | A switch action fails with `-1452` | Session/page expired, or the radio restart invalidated it after a write | Retry once — the integration verifies by re-reading state. If it persists, pause polling and retry |
 | A browser tab keeps getting logged out of the router | Admin session preemption | Turn on *Pause tracker* before opening the router UI |
 | Wi-Fi settings revert unexpectedly | Two writers: HA and the web console | Edit Wi-Fi only from one place at a time |
-| Duplicate `iPhone` / `空调伴侣` devices appear | The older `zte_tracker` integration is also installed | Uninstall `zte_tracker` — both register the same clients |
 | MU-MIMO switch missing | Router does not expose the Wi-Fi 7 special-features endpoint | Expected; not every model has it |
 
 <details>
@@ -498,7 +497,6 @@ script:
 | 开关操作报 `-1452` | 会话 / 页面过期，或射频重启让写操作后失效 | 重试一次即可（集成会回读校验）；持续失败就先暂停轮询再操作 |
 | 浏览器里的管理页面总被登出 | 管理员会话抢占 | 打开路由器界面前先打开*暂停跟踪器* |
 | Wi-Fi 设置会被改回去 | HA 和 Web 界面两个写入方 | 同一时间只在一个地方改 Wi-Fi |
-| 设备列表里出现大量重复的 `iPhone`、`空调伴侣` | 同时装了旧的 `zte_tracker` 集成 | 卸载 `zte_tracker`，两者会重复登记同一批终端 |
 | 没有 MU-MIMO 开关 | 路由器未提供 Wi-Fi 7 高级特性接口 | 属正常情况，并非所有机型都有 |
 
 <details>
