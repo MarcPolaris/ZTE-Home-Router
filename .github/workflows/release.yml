@@ -1,0 +1,38 @@
+name: Create release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create or update GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cat > /tmp/release_notes.md <<'EOF'
+          ## v1.0.3
+
+          设备跟踪展示优化版本：把终端跟踪实体从主路由的「诊断」区移入独立子设备，设备页更清爽。
+
+          ### 变更
+          - 每台路由器新增子设备「XX路由器 接入设备」，所有 LAN / Wi-Fi 终端跟踪实体归入其中
+          - 主设备「诊断」区不再被上百个 tracker 挤满，实体 ID 与 unique_id 均未改变
+          - 子设备默认折叠，点开才展开终端列表，不额外占用设备页空间
+
+          ### 安装
+          HACS 添加自定义仓库 `https://github.com/MarcPolaris/ZTE-Home-Router`，类别选集成；或手动将 `custom_components/zte_router_hass` 复制到 HA 的 `config/custom_components/` 目录后重启。完整说明见 [README](https://github.com/MarcPolaris/ZTE-Home-Router#readme)。
+
+          > 本集成通过逆向 Vue Web 控制台实现，非官方项目，使用风险自负。
+          EOF
+          gh release create "${GITHUB_REF_NAME}" \
+            --title "${GITHUB_REF_NAME} - ZTE Home Router" \
+            --notes-file /tmp/release_notes.md \
+            --verify-tag
