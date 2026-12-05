@@ -9,7 +9,7 @@
 
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://github.com/hacs/integration)
 [![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2025.10%2B-41BDF5.svg)](https://www.home-assistant.io/)
-[![Version](https://img.shields.io/badge/version-1.0.2-brightgreen.svg)](https://github.com/MarcPolaris/ZTE-Home-Router/releases)
+[![Version](https://img.shields.io/badge/version-1.0.3-brightgreen.svg)](https://github.com/MarcPolaris/ZTE-Home-Router/releases)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 [![Open in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=MarcPolaris&repository=ZTE-Home-Router&category=integration)
@@ -39,6 +39,7 @@ The protocol was reverse-engineered from the ZTE Vue web console (`?_type=...&_t
 | [Automation examples](#automation-examples) | Ready-to-use YAML snippets |
 | [How it works](#how-it-works) | Session preemption, form writes and other internals |
 | [Troubleshooting](#troubleshooting) | Common symptoms and fixes |
+| [Changelog](#changelog) | Release notes |
 
 ### Architecture
 
@@ -265,6 +266,12 @@ logger:
     custom_components.zte_router_hass: debug
 ```
 
+### Changelog
+
+#### v1.0.3
+
+- Client trackers now live under a dedicated child device named `<router> 接入设备` (Connected devices) instead of cluttering the main router's Diagnostic section. Home Assistant groups these child devices under the built-in "Connected devices" heading on the device page; no entity IDs or unique IDs changed.
+
 ### Credits & disclaimer
 
 - Inspired by [juacas/zte_tracker](https://github.com/juacas/zte_tracker) (device tracking for ZTE routers). This project started when I wanted Wi-Fi control and WAN monitoring on top of tracking.
@@ -294,6 +301,7 @@ logger:
 | [自动化示例](#自动化示例) | 开箱即用的 YAML 片段 |
 | [工作原理与注意事项](#工作原理与注意事项) | 会话抢占、表单提交等内部机制 |
 | [常见问题](#常见问题) | 常见现象与处理办法 |
+| [更新记录](#更新记录) | 版本更新说明 |
 
 ### 架构
 
@@ -521,6 +529,12 @@ logger:
   logs:
     custom_components.zte_router_hass: debug
 ```
+
+### 更新记录
+
+#### v1.0.3
+
+- 终端跟踪实体从主路由设备的「诊断」区移入独立子设备「XX路由器 接入设备」，设备页不再被上百个 tracker 挤满。Home Assistant 会把这类子设备统一显示在「已连接的设备」分组下。实体 ID 与 unique_id 均未改变。
 
 ### 致谢与免责
 
