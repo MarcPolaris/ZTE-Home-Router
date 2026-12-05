@@ -5,16 +5,14 @@ import logging
 from typing import Any
 
 from homeassistant.components.device_tracker import ScannerEntity
-from homeassistant.const import EntityCategory
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant, callback
-from homeassistant.helpers.device_registry import async_get as async_get_device_registry
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .const import DOMAIN
 from .coordinator import ZTEDataUpdateCoordinator
-from .entity import build_device_info
+from .entity import build_client_device_info
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -51,12 +49,10 @@ class ZTEDeviceTracker(CoordinatorEntity[ZTEDataUpdateCoordinator], ScannerEntit
     """Representation of a LAN/WiFi device tracked by the ZTE router."""
 
     _attr_should_poll = False
-    # keep all LAN devices grouped in the router's diagnostic section
-    _attr_entity_category = EntityCategory.DIAGNOSTIC
 
     def __init__(self, coordinator: ZTEDataUpdateCoordinator, device: dict[str, Any]) -> None:
         super().__init__(coordinator)
-        self._attr_device_info = build_device_info(coordinator)
+        self._attr_device_info = build_client_device_info(coordinator)
         self._mac = device["mac"]
         self._attr_unique_id = f"{coordinator.entry.entry_id}_tracker_{self._mac}"
         self._update_from_device(device)

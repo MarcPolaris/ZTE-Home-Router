@@ -38,6 +38,19 @@ def build_device_info(coordinator: ZTEDataUpdateCoordinator) -> DeviceInfo:
     )
 
 
+def build_client_device_info(coordinator: ZTEDataUpdateCoordinator) -> DeviceInfo:
+    """Child device holding only LAN/Wi-Fi client trackers."""
+    device = coordinator.data.get("device", {}) if coordinator.data else {}
+    serial = device.get("serial_number") or coordinator.entry.data["host"]
+    return DeviceInfo(
+        identifiers={(DOMAIN, f"{serial}_clients")},
+        name=f"{coordinator.device_name} 接入设备",
+        manufacturer=MANUFACTURER,
+        model="LAN / Wi-Fi clients",
+        via_device=(DOMAIN, serial),
+    )
+
+
 class ZTEEntity(CoordinatorEntity[ZTEDataUpdateCoordinator]):
     """Base entity bound to the ZTE router device."""
 
