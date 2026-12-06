@@ -64,11 +64,17 @@ class ZTEDeviceTracker(CoordinatorEntity[ZTEDataUpdateCoordinator], ScannerEntit
         return None
 
     def _update_from_device(self, device: dict[str, Any]) -> None:
-        hostname = device.get("hostname") or self._mac
-        self._attr_name = hostname
+        # display name chain: DevName (web/app alias, survives offline)
+        # > AliasName (app per-client alias) > HostName (self-reported)
+        detail = (self.coordinator.data or {}).get("clients", {}).get(self._mac, {})
+        name = (
+            device.get("dev_name")
+            or detail.get("alias")
+            or device.get("hostname")
+        )
+        self._attr_name = name
         # enrich with the per-client detail the app page exposes
         # (vue_client_data): alias, IPv6 addresses, live rates, last seen
-        detail = (self.coordinator.data or {}).get("clients", {}).get(self._mac, {})
         self._attr_extra_state_attributes = {
             "mac": self._mac,
             "ip": device.get("ip"),

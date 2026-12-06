@@ -654,8 +654,12 @@ class ZTERouterClient:
                 {
                     "mac": mac.lower(),
                     "ip": instance.get("IPAddress", ""),
-                    "hostname": instance.get("HostName")
-                    or instance.get("DevName")
+                    # DevName is the user-facing alias shown on the web
+                    # console's device manager page (and the app); it survives
+                    # offline, unlike HostName which only online clients fill.
+                    "dev_name": instance.get("DevName", ""),
+                    "hostname": instance.get("DevName")
+                    or instance.get("HostName")
                     or instance.get("DisplayedType")
                     or "unknown",
                     "active": instance.get("Active") == "1",
