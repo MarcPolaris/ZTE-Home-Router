@@ -6,15 +6,42 @@ from typing import Any
 
 from homeassistant.components.device_tracker import ScannerEntity
 from homeassistant.config_entries import ConfigEntry
+from homeassistant.const import CONF_HOST
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
-from .const import DOMAIN
+from .const import DOMAIN, KEY_TOPOLOGY
 from .coordinator import ZTEDataUpdateCoordinator
 from .entity import build_client_device_info
 
 _LOGGER = logging.getLogger(__name__)
+
+
+def _is_mesh_controller(coordinator: ZTEDataUpdateCoordinator) -> bool:
+    """True when this entry's router is the mesh controller.
+
+    In a mesh every node's LAN list contains the whole network, but only
+    the controller carries the user-set device names (DevName). HA 2026.12
+    forces scanner unique_id = MAC, so slave nodes building trackers for
+    the same MACs would steal registry ownership and degrade the display
+    names. Trackers are therefore built once, by the controller only.
+    """
+    topo = (coordinator.data or {}).get(KEY_TOPOLOGY) or {}
+    ctrl_ip = str(((topo.get("controller") or {}).get("ip") or "")).strip()
+    if not ctrl_ip:
+        # no topology info (standalone router or fetch hiccup): keep the
+        # classic behavior and let this entry track its own LAN
+        return True
+    host = str(coordinator.entry.data[CONF_HOST]).strip()
+    if host != ctrl_ip:
+        _LOGGER.debug(
+            "%s is a mesh agent (controller is %s); skipping device trackers",
+            host,
+            ctrl_ip,
+        )
+        return False
+    return True
 
 
 async def async_setup_entry(
@@ -24,6 +51,8 @@ async def async_setup_entry(
 ) -> None:
     """Set up device trackers for all known LAN devices."""
     coordinator: ZTEDataUpdateCoordinator = hass.data[DOMAIN][entry.entry_id]
+    if not _is_mesh_controller(coordinator):
+        return
     known_macs: set[str] = set()
 
     @callback
