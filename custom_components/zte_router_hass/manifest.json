@@ -4,6 +4,9 @@
   "codeowners": [
     "@MarcPolaris"
   ],
+  "categories": [
+    "hubs_protocols"
+  ],
   "config_flow": true,
   "documentation": "https://github.com/MarcPolaris/ZTE-Home-Router",
   "integration_type": "hub",
@@ -11,10 +14,6 @@
   "issue_tracker": "https://github.com/MarcPolaris/ZTE-Home-Router/issues",
   "loggers": [
     "zte_router_hass"
-  ],
-  "requirements": [
-    "requests>=2.25.1",
-    "cryptography>=3.4"
   ],
   "version": "1.0.5"
 }
