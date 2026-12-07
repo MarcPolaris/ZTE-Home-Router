@@ -1,6 +1,7 @@
 """Switch platform for ZTE Router."""
 from __future__ import annotations
 
+import asyncio
 import logging
 import time
 from collections.abc import Callable
@@ -235,6 +236,10 @@ class ZTESwitch(ZTEEntity, SwitchEntity):
         self._attr_unique_id = f"{self._attr_unique_id_base}_{description.key}"
         self._optimistic: bool | None = None
         self._optimistic_deadline = 0.0
+        # one POST at a time per entity: a quick on/off/on taps would
+        # otherwise queue overlapping form submissions and the router would
+        # apply whichever lands last instead of the last tap
+        self._apply_lock = asyncio.Lock()
 
     @property
     def suggested_object_id(self) -> str | None:
@@ -262,6 +267,10 @@ class ZTESwitch(ZTEEntity, SwitchEntity):
         )
 
     async def _apply(self, action: str) -> None:
+        async with self._apply_lock:
+            await self._apply_unlocked(action)
+
+    async def _apply_unlocked(self, action: str) -> None:
         from functools import partial
 
         client = self.coordinator.client

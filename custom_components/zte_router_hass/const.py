@@ -1,8 +1,6 @@
 """Constants for the ZTE Router integration."""
 from __future__ import annotations
 
-from datetime import timedelta
-
 DOMAIN = "zte_router_hass"
 MANUFACTURER = "ZTE"
 
@@ -27,14 +25,8 @@ MAX_SCAN_INTERVAL = 600
 # topology) are refreshed on their own interval (seconds), configurable.
 DEFAULT_FULL_INTERVAL = 30
 
-UPDATE_INTERVAL = timedelta(seconds=DEFAULT_SCAN_INTERVAL)
-
 # coordinator data keys
 KEY_DEVICE = "device"
-KEY_WAN = "wan"
-KEY_WIFI = "wifi"
-KEY_GUEST = "guest_wifi"
-KEY_SYSTEM = "system"
 KEY_LAN_DEVICES = "lan_devices"
 KEY_TOPOLOGY = "topology"
 KEY_MUMIMO = "mumimo"

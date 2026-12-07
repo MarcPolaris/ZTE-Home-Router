@@ -62,12 +62,6 @@
       "wan_uptime": {
         "name": "WAN uptime"
       },
-      "wan_rx_bytes": {
-        "name": "WAN received"
-      },
-      "wan_tx_bytes": {
-        "name": "WAN sent"
-      },
       "ipv6_status": {
         "name": "IPv6 status"
       },

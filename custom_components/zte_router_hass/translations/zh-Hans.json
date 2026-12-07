@@ -62,12 +62,6 @@
       "wan_uptime": {
         "name": "WAN 连接时长"
       },
-      "wan_rx_bytes": {
-        "name": "WAN 接收流量"
-      },
-      "wan_tx_bytes": {
-        "name": "WAN 发送流量"
-      },
       "ipv6_status": {
         "name": "IPv6 状态"
       },

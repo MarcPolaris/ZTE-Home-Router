@@ -33,7 +33,7 @@
 | [适用范围与支持机型](#适用范围与支持机型) | 已实测硬件，以及如何测试自己的机型 |
 | [架构](#架构) | 从路由器接口到 HA 实体的数据流 |
 | [亮点](#亮点) | 这个集成能做什么 |
-| [实体清单](#实体清单) | 13 开关 · 59 传感器 · 1 按钮 · 每终端跟踪实体 |
+| [实体清单](#实体清单) | 13 开关 · 57 传感器 · 1 按钮 · 每终端跟踪实体 |
 | [安装](#安装) | HACS 或手动安装 |
 | [配置](#配置) | 连接参数与轮询间隔 |
 | [自动化示例](#自动化示例) | 开箱即用的 YAML 片段 |
@@ -46,7 +46,7 @@
 flowchart LR
     R["中兴路由器<br/>Vue Web 接口"] -->|"登录 · CSRF · 抢占"| C["zte_client.py"]
     C -->|"5 秒状态 · 30 秒全量"| D["DataUpdateCoordinator"]
-    D --> S["59 个传感器"]
+    D --> S["57 个传感器"]
     D --> W["13 个开关"]
     D --> T["设备跟踪实体"]
     D --> B["1 个按钮"]
@@ -108,12 +108,12 @@ flowchart LR
 
 > **兼容网络的显示逻辑**：路由器页面上是「1 个总开关 + 2 个频段开关」，三者互相独立。固件有个特性：总开关关掉后，两个频段的 `Enable` 在底层仍是开的（只是不广播 SSID），重新打开总开关即原样恢复。为避免 HA 里出现「总开关关了、频段还显示开」的误导，两个频段开关显示的是**生效状态**（总开关开 **且** 该频段开）：总开关关闭时频段开关显示为关；此时打开任一频段会自动把总开关一起打开；总开关打开时若两个频段都关着，会自动把两个频段一起打开。
 
-#### 传感器（59 个）
+#### 传感器（57 个）
 
 | <div align="center">分组</div> | <div align="center">实体</div> |
 | :-- | :-- |
 | **系统** | 运行时间 · 工作模式 · Mesh 组网 · 指示灯 · 自动重启 · 连接设备数 · 接入设备总数 |
-| **WAN** | 连接状态 · 连接类型 · IP 地址 · 网关 · MAC · DNS 服务器 · 连接时长 · 双 WAN · 接收 / 发送流量 · IPv6 状态 / 地址 / LLA / 网关 · **实时上行 / 下行速率** · **协商速率** |
+| **WAN** | 连接状态 · 连接类型 · IP 地址 · 网关 · MAC · DNS 服务器 · 连接时长 · 双 WAN · IPv6 状态 / 地址 / LLA / 网关 · **实时上行 / 下行速率** · **协商速率** |
 | **主 Wi-Fi** | 2.4GHz SSID + 状态 + 信道 + 理论速率 · 5GHz SSID + 状态 + 信道 + 理论速率 · Wi-Fi 频段优选 |
 | **访客 Wi-Fi** | 访客 2.4GHz SSID + 状态 · 访客 5GHz SSID + 状态 |
 | **兼容网络** | Wi-Fi 5 兼容网络 2.4GHz / 5GHz 名称 |
@@ -235,7 +235,7 @@ script:
 | **MLO 与双频合一互斥** | 固件行为：打开 MLO 会自动关闭双频合一（Web 界面同样如此）。 |
 | **兼容网络** | 总开关 `ForceWiFi` 与分频 `Enable`（AP3 / AP7）相互独立，分频开关显示生效状态，详见上方开关表。 |
 | **重启** | `POST ?_type=vueData&_tag=vue_derestart_data`，`IF_ACTION=Restart`——与 Web 界面完全同一调用。路由器会立刻重启，HTTP 响应经常被截断或根本收不到，因此集成以「路由器从网络上消失」作为成功判据，只有确认掉线才返回成功。 |
-| **隐私** | 所有通信仅发生在局域网内；凭据只由 Home Assistant 存储，不会发送到任何其他地方。 |
+| **隐私** | 所有通信仅发生在局域网内。固件不提供 HTTPS，集成走 HTTP 明文，因此建议只在可信托管的家庭网络里使用。凭据只由 Home Assistant 存储，不会发送到任何其他地方。 |
 
 ### 常见问题
 
@@ -300,7 +300,7 @@ The protocol was reverse-engineered from the ZTE Vue web console (`?_type=...&_t
 | [Supported models](#supported-models) | Verified hardware and how to test your own |
 | [Architecture](#architecture) | Data flow from the router API to HA entities |
 | [Highlights](#highlights) | What the integration can do |
-| [Entities](#entities) | 13 switches · 59 sensors · 1 button · per-client trackers |
+| [Entities](#entities) | 13 switches · 57 sensors · 1 button · per-client trackers |
 | [Installation](#installation) | HACS or manual install |
 | [Configuration](#configuration) | Connection settings and polling intervals |
 | [Automation examples](#automation-examples) | Ready-to-use YAML snippets |
@@ -313,7 +313,7 @@ The protocol was reverse-engineered from the ZTE Vue web console (`?_type=...&_t
 flowchart LR
     R["ZTE router<br/>Vue web API"] -->|"login · CSRF · preempt"| C["zte_client.py"]
     C -->|"5 s status · 30 s full"| D["DataUpdateCoordinator"]
-    D --> S["59 sensors"]
+    D --> S["57 sensors"]
     D --> W["13 switches"]
     D --> T["device trackers"]
     D --> B["1 button"]
@@ -374,12 +374,12 @@ Any ZTE router whose web console speaks the same `?_type=vueData|hiddenData|vuej
 
 > **How the compatibility network behaves.** On the router page there is one master switch and two band switches, all independent. A firmware quirk: after the master switch is turned off, both band switches stay "on" internally (the SSIDs are simply not broadcast), and turning the master back on restores them. To avoid a misleading "master off, bands still on" state, the two band switches in Home Assistant show the **effective** state (`master on AND band on`): with the master off they read *off*, and turning either band on automatically turns the master on. Turning the master on while both bands are off turns both bands on.
 
-#### Sensors (59)
+#### Sensors (57)
 
 | <div align="center">Group</div> | <div align="center">Entities</div> |
 | :-- | :-- |
 | **System** | Uptime · Working mode · Mesh status · LED indicator · Auto restart · Connected devices · Access devices total |
-| **WAN** | Connection status · Connection type · IP address · Gateway · MAC · DNS servers · Uptime · Dual WAN · Received / Sent traffic · IPv6 status / address / LLA / gateway · **Live up / down rate** · **Negotiated speed** |
+| **WAN** | Connection status · Connection type · IP address · Gateway · MAC · DNS servers · Uptime · Dual WAN · IPv6 status / address / LLA / gateway · **Live up / down rate** · **Negotiated speed** |
 | **Wi-Fi main** | 2.4GHz SSID + status + channel + max rate · 5GHz SSID + status + channel + max rate · Band preference |
 | **Guest Wi-Fi** | Guest 2.4GHz SSID + status · Guest 5GHz SSID + status |
 | **Compatibility network** | Wi-Fi 5 compat 2.4GHz / 5GHz SSID |
@@ -501,7 +501,7 @@ script:
 | **MLO vs dual-band sync** | Mutually exclusive in firmware: enabling MLO turns dual-band sync off automatically (the web UI does the same). |
 | **Compatibility network** | Master switch `ForceWiFi` and per-band `Enable` (AP3 / AP7) are independent; band switches report the effective state. See the switch table above. |
 | **Reboot** | `POST ?_type=vueData&_tag=vue_derestart_data` with `IF_ACTION=Restart` — exactly what the web console sends. The router restarts immediately, so the HTTP reply is often cut off or never arrives; the integration therefore confirms the reboot by watching the router *leave the network* and only reports success once it is gone. |
-| **Privacy** | All traffic stays on your LAN. Credentials are stored by Home Assistant only and are never sent anywhere else. |
+| **Privacy** | All traffic stays on your LAN. The firmware offers no HTTPS, so the integration speaks plain HTTP — keep it on a trusted home network. Credentials are stored by Home Assistant only and are never sent anywhere else. |
 
 ### Troubleshooting
 

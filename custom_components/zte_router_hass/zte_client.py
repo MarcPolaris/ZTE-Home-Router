@@ -46,7 +46,7 @@ import threading
 import time
 import xml.etree.ElementTree as ET
 from typing import Any
-from urllib.parse import unquote, urlencode
+from urllib.parse import unquote
 
 import requests
 from cryptography.hazmat.primitives import serialization
@@ -96,7 +96,6 @@ TAG_CFG_PASSWORD = "vuecfg_data"
 TAG_WIFI_COMPAT = "vue_wifi_merger"
 TAG_WIFI_RADIO = "wlanConfig_data"
 TAG_WIFI_TIMER = "vue_internet_advanced_rftimer_data"
-TAG_ETHPORT = "vue_internet_ethport_data"
 # authoritative source for the dual-band-sync / MLO flags (the web UI reads
 # these from here as well; ``wifi_advancedssid_data`` reports stale values)
 TAG_DUALBAND = "dualband_lua"
@@ -972,31 +971,6 @@ class ZTERouterClient:
                     pass
         return timer
 
-    def get_port_status(self) -> dict[str, Any]:
-        """Ethernet port status (端口状态). Empty dict when unsupported."""
-        self._ensure_login()
-        try:
-            data = self._get(TAG_ETHPORT)
-        except (ZTEConnectionError, ZTECommandError, ValueError, TypeError):
-            return {}
-        ports: dict[str, Any] = {}
-        for instance in data.get("instances", []):
-            iid = instance.get("_InstID", "")
-            if not iid:
-                continue
-            link_state = instance.get("LinkStatus") or instance.get("Status")
-            port = {
-                "name": instance.get("PortName") or instance.get("PortType") or iid,
-                "link": link_state,
-                "speed": instance.get("Speed") or instance.get("NegotiatedSpeed"),
-                "max_speed": instance.get("MaxSpeed"),
-                "rx_rate": instance.get("RxRate"),
-                "tx_rate": instance.get("TxRate"),
-            }
-            if any(v is not None for v in (link_state, port["speed"], port["rx_rate"])):
-                ports[iid] = port
-        return ports
-
     def set_wifi_compat(
         self,
         enabled: bool | None = None,
@@ -1120,7 +1094,6 @@ class ZTERouterClient:
             "system": self.get_system_settings,
             "wifi_radio": self.get_wifi_radio,
             "wifi_timer": self.get_wifi_timer,
-            "ports": self.get_port_status,
             "lan_devices": self.get_lan_devices,
             "topology": self.get_topology,
             "roam": self.get_roam_thresholds,
@@ -1351,10 +1324,14 @@ class ZTERouterClient:
         """True while the router's web server still answers.
 
         The root page needs no session, so this is safe to call before login
-        and while the router is going down.
+        and while the router is going down. It still shares the session, so
+        it takes the lock like every other round trip: requests.Session is
+        not thread safe, and a probe racing a poll can otherwise interleave
+        on the same connection pool.
         """
         try:
-            response = self._session.get(self.base_url + "/", timeout=timeout)
+            with self._lock:
+                response = self._session.get(self.base_url + "/", timeout=timeout)
         except requests.RequestException:
             return False
         return response.status_code < 500

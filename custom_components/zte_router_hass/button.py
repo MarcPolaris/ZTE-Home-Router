@@ -4,7 +4,11 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any
 
-from homeassistant.components.button import ButtonEntity, ButtonEntityDescription
+from homeassistant.components.button import (
+    ButtonDeviceClass,
+    ButtonEntity,
+    ButtonEntityDescription,
+)
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
@@ -25,6 +29,7 @@ BUTTONS: tuple[ZTEButtonDescription, ...] = (
     ZTEButtonDescription(
         key="reboot",
         translation_key="reboot",
+        device_class=ButtonDeviceClass.RESTART,
         icon="mdi:restart",
         method="reboot",
     ),

@@ -1,6 +1,7 @@
 """Device tracker platform for ZTE Router (LAN devices)."""
 from __future__ import annotations
 
+import ipaddress
 import logging
 from typing import Any
 
@@ -18,6 +19,14 @@ from .entity import build_client_device_info
 _LOGGER = logging.getLogger(__name__)
 
 
+def _is_ip_address(value: str) -> bool:
+    try:
+        ipaddress.ip_address(value)
+    except ValueError:
+        return False
+    return True
+
+
 def _is_mesh_controller(coordinator: ZTEDataUpdateCoordinator) -> bool:
     """True when this entry's router is the mesh controller.
 
@@ -26,6 +35,12 @@ def _is_mesh_controller(coordinator: ZTEDataUpdateCoordinator) -> bool:
     forces scanner unique_id = MAC, so slave nodes building trackers for
     the same MACs would steal registry ownership and degrade the display
     names. Trackers are therefore built once, by the controller only.
+
+    The topology endpoint only ever reports the controller's IP, so the
+    comparison is IP-only: when the entry was configured with a hostname
+    (or anything else that is not a literal IP) there is nothing reliable
+    to compare against and the node builds its own trackers, instead of
+    silently producing none.
     """
     topo = (coordinator.data or {}).get(KEY_TOPOLOGY) or {}
     ctrl_ip = str(((topo.get("controller") or {}).get("ip") or "")).strip()
@@ -34,7 +49,15 @@ def _is_mesh_controller(coordinator: ZTEDataUpdateCoordinator) -> bool:
         # classic behavior and let this entry track its own LAN
         return True
     host = str(coordinator.entry.data[CONF_HOST]).strip()
-    if host != ctrl_ip:
+    if not _is_ip_address(host) or not _is_ip_address(ctrl_ip):
+        _LOGGER.debug(
+            "%s is not a literal IP; cannot compare with controller %s, "
+            "building device trackers",
+            host,
+            ctrl_ip,
+        )
+        return True
+    if ipaddress.ip_address(host) != ipaddress.ip_address(ctrl_ip):
         _LOGGER.debug(
             "%s is a mesh agent (controller is %s); skipping device trackers",
             host,
@@ -86,7 +109,6 @@ class ZTEDeviceTracker(CoordinatorEntity[ZTEDataUpdateCoordinator], ScannerEntit
         super().__init__(coordinator)
         self._attr_device_info = build_client_device_info(coordinator)
         self._mac = device["mac"]
-        self._attr_unique_id = f"{coordinator.entry.entry_id}_tracker_{self._mac}"
         self._last_good_name: str | None = None
         self._update_from_device(device)
 

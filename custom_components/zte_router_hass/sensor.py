@@ -63,26 +63,6 @@ SENSORS: tuple[ZTESensorDescription, ...] = (
         value_fn=lambda d: uptime_to_datetime(dig(d, "wan", "wan1", "wan_uptime_seconds")),
     ),
     ZTESensorDescription(
-        key="wan_rx_bytes",
-        translation_key="wan_rx_bytes",
-        device_class=SensorDeviceClass.DATA_SIZE,
-        state_class=SensorStateClass.TOTAL,
-        native_unit_of_measurement=UnitOfInformation.GIGABYTES,
-        value_fn=lambda d: round(
-            (dig(d, "wan", "wan1", "rx_bytes") or 0) / 1024**3, 3
-        ),
-    ),
-    ZTESensorDescription(
-        key="wan_tx_bytes",
-        translation_key="wan_tx_bytes",
-        device_class=SensorDeviceClass.DATA_SIZE,
-        state_class=SensorStateClass.TOTAL,
-        native_unit_of_measurement=UnitOfInformation.GIGABYTES,
-        value_fn=lambda d: round(
-            (dig(d, "wan", "wan1", "tx_bytes") or 0) / 1024**3, 3
-        ),
-    ),
-    ZTESensorDescription(
         key="ipv6_status",
         translation_key="ipv6_status",
         value_fn=lambda d: dig(d, "wan", "ipv6", "connection_status") or "unknown",
@@ -483,6 +463,9 @@ class ZTESensor(ZTEEntity, SensorEntity):
     @property
     def extra_state_attributes(self) -> dict[str, Any]:
         if self.entity_description.key == "connected_devices":
+            # only the devices the state counts, so attributes and value
+            # never disagree (offline clients would make the list longer
+            # than the number on the entity)
             devices = [
                 {
                     "hostname": dev.get("hostname"),
@@ -492,6 +475,7 @@ class ZTESensor(ZTEEntity, SensorEntity):
                     "band": dev.get("band"),
                 }
                 for dev in self.coordinator.lan_devices
+                if dev.get("active")
             ]
             return {"lan_devices": devices}
         if self.entity_description.key == "mesh":
