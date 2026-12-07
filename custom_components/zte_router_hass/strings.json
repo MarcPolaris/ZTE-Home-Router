@@ -111,52 +111,52 @@
         "name": "Total sent"
       },
       "wan_down_rate": {
-        "name": "WAN 实时下行速率"
+        "name": "WAN live download rate"
       },
       "wan_up_rate": {
-        "name": "WAN 实时上行速率"
+        "name": "WAN live upload rate"
       },
       "wan_negotiated_speed": {
-        "name": "WAN 协商速率"
+        "name": "WAN negotiated speed"
       },
       "access_device_num": {
-        "name": "接入设备总数"
+        "name": "Total access devices"
       },
       "roam_rssi_24g": {
-        "name": "Mesh 漫游阈值 2.4GHz"
+        "name": "Mesh roaming threshold 2.4GHz"
       },
       "roam_rssi_5g": {
-        "name": "Mesh 漫游阈值 5GHz"
+        "name": "Mesh roaming threshold 5GHz"
       },
       "roam_legacy_sta": {
-        "name": "老旧设备漫游"
+        "name": "Legacy device roaming"
       },
       "dmz_status": {
-        "name": "DMZ 主机"
+        "name": "DMZ host"
       },
       "ddns_status": {
-        "name": "DDNS 状态"
+        "name": "DDNS status"
       },
       "qos_status": {
-        "name": "智能 QoS"
+        "name": "Smart QoS"
       },
       "port_forward_rules": {
-        "name": "端口转发规则数"
+        "name": "Port forwarding rules"
       },
       "parental_devices": {
-        "name": "家长控制设备数"
+        "name": "Parental control devices"
       },
       "band_choice": {
-        "name": "Wi-Fi 频段优选"
+        "name": "Wi-Fi band preference"
       },
       "ntp_sync": {
-        "name": "NTP 同步状态码"
+        "name": "NTP sync status code"
       },
       "router_local_time": {
-        "name": "路由器本地时间"
+        "name": "Router local time"
       },
       "firmware_date": {
-        "name": "固件发布日期"
+        "name": "Firmware release date"
       },
       "wifi_2g_channel": {
         "name": "2.4GHz channel"
@@ -245,7 +245,7 @@
         "name": "MU-MIMO"
       },
       "pause_tracker": {
-        "name": "暂停轮询"
+        "name": "Pause polling"
       },
       "wifi5_compat": {
         "name": "Wi-Fi 5 compatibility network"
