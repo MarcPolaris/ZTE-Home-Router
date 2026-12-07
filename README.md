@@ -246,6 +246,7 @@ script:
 | 浏览器里的管理页面总被登出 | 管理员会话抢占 | 打开路由器界面前先打开*暂停跟踪器* |
 | Wi-Fi 设置会被改回去 | HA 和 Web 界面两个写入方 | 同一时间只在一个地方改 Wi-Fi |
 | 没有 MU-MIMO 开关 | 路由器未提供 Wi-Fi 7 高级特性接口 | 属正常情况，并非所有机型都有 |
+| 部分离线设备显示 `unknown` | 设备从未上报主机名（如手机的随机 MAC 地址）且没设置过备注名，三样全空 | 上线后自动显示主机名；在路由器或 App 里设置备注名即可固定显示 |
 
 <details>
 <summary><b>协议要点（供开发者参考）</b></summary>
@@ -511,6 +512,7 @@ script:
 | A browser tab keeps getting logged out of the router | Admin session preemption | Turn on *Pause tracker* before opening the router UI |
 | Wi-Fi settings revert unexpectedly | Two writers: HA and the web console | Edit Wi-Fi only from one place at a time |
 | MU-MIMO switch missing | Router does not expose the Wi-Fi 7 special-features endpoint | Expected; not every model has it |
+| Some offline devices show `unknown` | The device never reported a hostname (e.g. a phone using a random MAC address) and no alias was set, so all name sources are empty | Shows the hostname automatically once online; set an alias on the router or in the app to pin a permanent name |
 
 <details>
 <summary><b>Protocol notes (for developers)</b></summary>
