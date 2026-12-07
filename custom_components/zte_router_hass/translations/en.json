@@ -105,7 +105,7 @@
       "guest_wifi_2g": "Guest 2.4GHz WiFi",
       "guest_wifi_5g": "Guest 5GHz WiFi",
       "mumimo": "MU-MIMO",
-      "pause_tracker": "Pause tracker",
+      "pause_tracker": "Pause polling",
       "wifi5_compat": "Wi-Fi 5 compatibility network",
       "wifi5_compat_2g": "Wi-Fi 5 compatibility network 2.4GHz",
       "wifi5_compat_5g": "Wi-Fi 5 compatibility network 5GHz"

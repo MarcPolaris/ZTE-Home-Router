@@ -105,7 +105,7 @@
       "guest_wifi_2g": "访客 2.4GHz Wi-Fi",
       "guest_wifi_5g": "访客 5GHz Wi-Fi",
       "mumimo": "MU-MIMO",
-      "pause_tracker": "暂停跟踪器",
+      "pause_tracker": "暂停轮询",
       "wifi5_compat": "Wi-Fi 5 兼容网络",
       "wifi5_compat_2g": "Wi-Fi 5 兼容网络 2.4GHz",
       "wifi5_compat_5g": "Wi-Fi 5 兼容网络 5GHz"

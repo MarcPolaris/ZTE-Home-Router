@@ -69,7 +69,7 @@ flowchart LR
 | **📍 靠谱的在网状态** | 每个 LAN / Wi-Fi 终端一个 `device_tracker`，显示名优先使用你在路由器/中兴智慧生活 App 里设置的备注名（离线也不丢），属性含 IP、主机名、接入方式、频段、RSSI、是否访客、上级 Mesh 节点和上下行流量。 |
 | **🎛 完整的 Wi-Fi 控制** | 双频合一、MLO、分频开关、隐藏 SSID、访客网络，以及 Wi-Fi 5 兼容网络（总开关 + 分频）。 |
 | **⚡ 两档轮询** | Wi-Fi / WAN 状态 5 秒一次，设备列表与拓扑 30 秒一次，两档都可调。 |
-| **🔕 随时零打扰** | *暂停跟踪器* 是纯本地开关，打开后完全停止访问路由器，不会和你的浏览器抢管理会话。 |
+| **🔕 随时零打扰** | *暂停轮询* 是纯本地开关，打开后完全停止访问路由器，不会和你的浏览器抢管理会话。 |
 
 ### 适用范围与支持机型
 
@@ -104,7 +104,7 @@ flowchart LR
 | Wi-Fi 5 兼容网络 | `ForceWiFi` | 兼容网络**总开关** |
 | Wi-Fi 5 兼容网络 2.4GHz / 5GHz | `AP3` / `AP7` 的 `Enable` | 分频开关，与总开关相互独立 |
 | MU-MIMO | Wi-Fi 7 高级特性 | 仅当接口存在时创建 |
-| 暂停跟踪器 | 纯本地 | 停止全部轮询，实体保持最后状态 |
+| 暂停轮询 | 纯本地 | 停止全部轮询，实体保持最后状态 |
 
 > **兼容网络的显示逻辑**：路由器页面上是「1 个总开关 + 2 个频段开关」，三者互相独立。固件有个特性：总开关关掉后，两个频段的 `Enable` 在底层仍是开的（只是不广播 SSID），重新打开总开关即原样恢复。为避免 HA 里出现「总开关关了、频段还显示开」的误导，两个频段开关显示的是**生效状态**（总开关开 **且** 该频段开）：总开关关闭时频段开关显示为关；此时打开任一频段会自动把总开关一起打开；总开关打开时若两个频段都关着，会自动把两个频段一起打开。
 
@@ -228,7 +228,7 @@ script:
 
 | <div align="center">主题</div> | <div align="center">说明</div> |
 | :-- | :-- |
-| **管理员会话抢占** | 中兴路由器允许的并发管理会话很少。会话占满时，集成会自动**踢掉最旧的会话**完成登录——这可能导致已登录路由器的浏览器标签页被登出。介意就用*暂停跟踪器*。 |
+| **管理员会话抢占** | 中兴路由器允许的并发管理会话很少。会话占满时，集成会自动**踢掉最旧的会话**完成登录——这可能导致已登录路由器的浏览器标签页被登出。介意就用*暂停轮询*。 |
 | **开关会提交完整表单** | 切换任意主 Wi-Fi 开关都会重新提交整个 Wi-Fi 配置（SSID、加密、功率等）。请勿同时在 Web 界面和 HA 里改 Wi-Fi 设置。 |
 | **`-1452`「页面过期」是正常的** | 对射频重启类变更，该固件**先写入新配置、再返回 `-1452`**（射频重启让页面会话失效）。集成因此会回读真实状态，只要生效就判定为成功。 |
 | **双频合一的权威数据源** | 双频合一与 MLO 读的是 `dualband_lua`——Web 界面同款接口。`wifi_advancedssid_data` 里同名字段是过期副本，直接忽略。 |
@@ -241,9 +241,9 @@ script:
 
 | <div align="center">现象</div> | <div align="center">原因</div> | <div align="center">处理</div> |
 | :-- | :-- | :-- |
-| 实体偶尔显示*不可用* | 某一轮轮询失败（会话被 Web 界面或手机 App 占用） | 把状态刷新间隔调到 10–30 秒，或用网页端时打开*暂停跟踪器* |
+| 实体偶尔显示*不可用* | 某一轮轮询失败（会话被 Web 界面或手机 App 占用） | 把状态刷新间隔调到 10–30 秒，或用网页端时打开*暂停轮询* |
 | 开关操作报 `-1452` | 会话 / 页面过期，或射频重启让写操作后失效 | 重试一次即可（集成会回读校验）；持续失败就先暂停轮询再操作 |
-| 浏览器里的管理页面总被登出 | 管理员会话抢占 | 打开路由器界面前先打开*暂停跟踪器* |
+| 浏览器里的管理页面总被登出 | 管理员会话抢占 | 打开路由器界面前先打开*暂停轮询* |
 | Wi-Fi 设置会被改回去 | HA 和 Web 界面两个写入方 | 同一时间只在一个地方改 Wi-Fi |
 | 没有 MU-MIMO 开关 | 路由器未提供 Wi-Fi 7 高级特性接口 | 属正常情况，并非所有机型都有 |
 | 部分离线设备显示 `unknown` | 设备从未上报主机名（如手机的随机 MAC 地址）且没设置过备注名，三样全空 | 上线后自动显示主机名；在路由器或 App 里设置备注名即可固定显示 |
@@ -336,7 +336,7 @@ flowchart LR
 | **📍 Presence that works** | One `device_tracker` per LAN/Wi-Fi client, named by the alias you set on the router or in the ZTE app (kept while offline), with IP, hostname, link type, band, RSSI, guest flag, parent mesh node and per-device traffic. |
 | **🎛 Full Wi-Fi control** | Dual-band sync, MLO, per-band on/off, SSID hiding, guest networks and the Wi-Fi 5 compatibility network (master + per-band). |
 | **⚡ Two-speed polling** | Wi-Fi/WAN state every 5 s, device list and topology every 30 s; both configurable. |
-| **🔕 Quiet on demand** | A local-only *Pause tracker* switch stops polling completely so the integration never fights your browser session. |
+| **🔕 Quiet on demand** | A local-only *Pause polling* switch stops polling completely so the integration never fights your browser session. |
 
 ### Supported models
 
@@ -370,7 +370,7 @@ Any ZTE router whose web console speaks the same `?_type=vueData|hiddenData|vuej
 | Wi-Fi 5 compatibility network | `ForceWiFi` | Master switch of the compatibility network |
 | Wi-Fi 5 compatibility network 2.4GHz / 5GHz | `AP3` / `AP7` `Enable` | Per-band switches, independent of the master switch |
 | MU-MIMO | Wi-Fi 7 special features | Created only when the endpoint exists |
-| Pause tracker | local only | Stops all polling; entities freeze at their last state |
+| Pause polling | local only | Stops all polling; entities freeze at their last state |
 
 > **How the compatibility network behaves.** On the router page there is one master switch and two band switches, all independent. A firmware quirk: after the master switch is turned off, both band switches stay "on" internally (the SSIDs are simply not broadcast), and turning the master back on restores them. To avoid a misleading "master off, bands still on" state, the two band switches in Home Assistant show the **effective** state (`master on AND band on`): with the master off they read *off*, and turning either band on automatically turns the master on. Turning the master on while both bands are off turns both bands on.
 
@@ -494,7 +494,7 @@ script:
 
 | <div align="center">Topic</div> | <div align="center">Behaviour</div> |
 | :-- | :-- |
-| **Admin session preemption** | ZTE routers allow very few concurrent admin sessions. When all are taken, the integration *kicks the oldest* session to log in — this can sign out a browser tab that is logged into the router. Use *Pause tracker* if that is a problem. |
+| **Admin session preemption** | ZTE routers allow very few concurrent admin sessions. When all are taken, the integration *kicks the oldest* session to log in — this can sign out a browser tab that is logged into the router. Use *Pause polling* if that is a problem. |
 | **Switches submit the whole form** | Toggling any main Wi-Fi switch re-submits the complete Wi-Fi configuration (SSIDs, security, power). Do not edit Wi-Fi settings in the web console and in HA at the same time. |
 | **`-1452` "page expired" is expected** | For radio-restarting changes this firmware writes the new configuration *first* and only then answers `-1452`, because restarting the radio invalidates the page session. The integration re-reads the real state and treats the change as successful when it took effect. |
 | **Dual-band state source** | Dual-band sync and MLO are read from `dualband_lua` — the same endpoint the web console uses. `wifi_advancedssid_data` keeps a stale copy of those two flags, so it is ignored. |
@@ -507,9 +507,9 @@ script:
 
 | <div align="center">Symptom</div> | <div align="center">Cause</div> | <div align="center">Fix</div> |
 | :-- | :-- | :-- |
-| Entities intermittently show *unavailable* | A poll round failed (session taken by the router UI or the app) | Raise the status interval to 10–30 s, or turn on *Pause tracker* while you use the web console |
+| Entities intermittently show *unavailable* | A poll round failed (session taken by the router UI or the app) | Raise the status interval to 10–30 s, or turn on *Pause polling* while you use the web console |
 | A switch action fails with `-1452` | Session/page expired, or the radio restart invalidated it after a write | Retry once — the integration verifies by re-reading state. If it persists, pause polling and retry |
-| A browser tab keeps getting logged out of the router | Admin session preemption | Turn on *Pause tracker* before opening the router UI |
+| A browser tab keeps getting logged out of the router | Admin session preemption | Turn on *Pause polling* before opening the router UI |
 | Wi-Fi settings revert unexpectedly | Two writers: HA and the web console | Edit Wi-Fi only from one place at a time |
 | MU-MIMO switch missing | Router does not expose the Wi-Fi 7 special-features endpoint | Expected; not every model has it |
 | Some offline devices show `unknown` | The device never reported a hostname (e.g. a phone using a random MAC address) and no alias was set, so all name sources are empty | Shows the hostname automatically once online; set an alias on the router or in the app to pin a permanent name |

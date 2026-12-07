@@ -196,7 +196,6 @@ class ZTEPauseSwitch(CoordinatorEntity[ZTEDataUpdateCoordinator], SwitchEntity):
     _attr_should_poll = False
     _attr_has_entity_name = True
     _attr_icon = "mdi:pause-circle"
-    _attr_name = "暂停跟踪器"
     _attr_translation_key = "pause_tracker"
 
     def __init__(self, coordinator: ZTEDataUpdateCoordinator) -> None:
