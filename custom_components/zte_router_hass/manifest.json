@@ -1,11 +1,11 @@
 {
   "domain": "zte_router_hass",
   "name": "ZTE Home Router",
-  "codeowners": [
-    "@MarcPolaris"
-  ],
   "categories": [
     "hubs_protocols"
+  ],
+  "codeowners": [
+    "@MarcPolaris"
   ],
   "config_flow": true,
   "documentation": "https://github.com/MarcPolaris/ZTE-Home-Router",
