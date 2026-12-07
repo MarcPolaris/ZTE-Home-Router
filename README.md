@@ -75,7 +75,6 @@ flowchart LR
 
 > **适用范围**：本集成针对中兴**家用 Wi-Fi 路由器**，理论上支持所有**双频 / Wi-Fi 6 / Wi-Fi 7 消费级路由**，如问天 BE7200 MAX、问天 BE7200 Pro+、晴天 BE5100、巡天 BE5100、巡天 BE3600 Pro、巡天 BE3600 Pro 青云版、AX5400 Pro+、巡天 AX3000 Pro+、巡天 AX3000、晴天 AX3000 等（已实测机型见下表），其他机型**需自行测试**。
 >
-> 中兴 **5G CPE** 机型（MC801A / MC888 / MC889 / G5 Ultra）请使用另一个项目 [Kajkac/ZTE-MC-Home-assistant-repo](https://github.com/Kajkac/ZTE-MC-Home-assistant-repo)。
 
 **✅ 已实测**
 
