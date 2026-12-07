@@ -9,7 +9,7 @@
 
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://github.com/hacs/integration)
 [![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2025.10%2B-41BDF5.svg)](https://www.home-assistant.io/)
-[![Version](https://img.shields.io/badge/version-1.0.3-brightgreen.svg)](https://github.com/MarcPolaris/ZTE-Home-Router/releases)
+[![Version](https://img.shields.io/badge/version-1.0.4-brightgreen.svg)](https://github.com/MarcPolaris/ZTE-Home-Router/releases)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 [![Open in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=MarcPolaris&repository=ZTE-Home-Router&category=integration)
@@ -283,6 +283,7 @@ logger:
 ## License / 许可
 
 [MIT](LICENSE)
+
 ---
 
 ## English
