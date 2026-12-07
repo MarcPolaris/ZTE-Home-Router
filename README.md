@@ -66,7 +66,7 @@ flowchart LR
 
 | | |
 | :--: | :--: |
-| **📍 靠谱的在网状态** | 每个 LAN / Wi-Fi 终端一个 `device_tracker`，带 IP、主机名、接入方式、频段、RSSI、是否访客、上级 Mesh 节点和上下行流量。 |
+| **📍 靠谱的在网状态** | 每个 LAN / Wi-Fi 终端一个 `device_tracker`，显示名优先使用你在路由器/中兴智慧生活 App 里设置的备注名（离线也不丢），属性含 IP、主机名、接入方式、频段、RSSI、是否访客、上级 Mesh 节点和上下行流量。 |
 | **🎛 完整的 Wi-Fi 控制** | 双频合一、MLO、分频开关、隐藏 SSID、访客网络，以及 Wi-Fi 5 兼容网络（总开关 + 分频）。 |
 | **⚡ 两档轮询** | Wi-Fi / WAN 状态 5 秒一次，设备列表与拓扑 30 秒一次，两档都可调。 |
 | **🔕 随时零打扰** | *暂停跟踪器* 是纯本地开关，打开后完全停止访问路由器，不会和你的浏览器抢管理会话。 |
@@ -135,6 +135,10 @@ flowchart LR
 #### 设备跟踪（每个终端一个）
 
 `在家` / `离家`，属性含 `mac`、`ip`、`hostname`、`connection_type`（LAN / 2.4GHz / 5GHz）、`interface`、`band`、`rssi`、`is_guest`、`parent_device`（上级 Mesh 节点）、`device_type`、`rx_bytes`、`tx_bytes`，以及来自 App 端客户端表（`vue_client_data`）的：`alias`（在中兴智慧生活 App 里设置的备注名）、`ipv6` / `ipv6_gua`、`iface_type`、`last_connection`、`up_rate` / `down_rate`（实时速率）。
+
+- **显示名优先级**：路由器备注名（DevName）> App 备注（AliasName）> 设备自报主机名（HostName）。接口偶发取不到名称时沿用最近一次有效名称，不会被 `unknown` 覆盖；改名与清空备注即时生效。
+- **Mesh 组网**：跟踪实体仅由主路由（controller）创建，通过 topology 接口自动识别，单路由使用不受影响；从属路由（agent）不再重复创建，其接入设备统一在主路由的「接入设备」组下查看。
+- 跟踪实体默认启用，新设备接入即可见。
 
 ### 安装
 
@@ -328,7 +332,7 @@ flowchart LR
 
 | | |
 | :--: | :--: |
-| **📍 Presence that works** | One `device_tracker` per LAN/Wi-Fi client, with IP, hostname, link type, band, RSSI, guest flag, parent mesh node and per-device traffic. |
+| **📍 Presence that works** | One `device_tracker` per LAN/Wi-Fi client, named by the alias you set on the router or in the ZTE app (kept while offline), with IP, hostname, link type, band, RSSI, guest flag, parent mesh node and per-device traffic. |
 | **🎛 Full Wi-Fi control** | Dual-band sync, MLO, per-band on/off, SSID hiding, guest networks and the Wi-Fi 5 compatibility network (master + per-band). |
 | **⚡ Two-speed polling** | Wi-Fi/WAN state every 5 s, device list and topology every 30 s; both configurable. |
 | **🔕 Quiet on demand** | A local-only *Pause tracker* switch stops polling completely so the integration never fights your browser session. |
@@ -395,6 +399,10 @@ Any ZTE router whose web console speaks the same `?_type=vueData|hiddenData|vuej
 #### Device tracker (one per client)
 
 `home` / `not_home`, with attributes: `mac`, `ip`, `hostname`, `connection_type` (LAN / 2.4GHz / 5GHz), `interface`, `band`, `rssi`, `is_guest`, `parent_device` (upstream mesh node), `device_type`, `rx_bytes`, `tx_bytes`, plus from the app-side client table: `alias` (name set in the ZTE app), `ipv6` / `ipv6_gua`, `iface_type`, `last_connection`, `up_rate` / `down_rate` (live).
+
+- **Display-name priority**: router alias (DevName) > app alias (AliasName) > self-reported hostname (HostName). When a poll hiccup returns no name, the last meaningful name is kept instead of degrading to `unknown`; renames and cleared aliases apply immediately.
+- **Mesh networks**: tracker entities are created only by the master router (controller), auto-detected via the topology endpoint; standalone routers are unaffected. Agent nodes no longer duplicate trackers — devices connected to them are listed under the master router's device group.
+- Trackers are enabled by default, so newly connected devices are visible right away.
 
 ### Installation
 
