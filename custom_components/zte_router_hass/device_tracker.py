@@ -78,12 +78,16 @@ class ZTEDeviceTracker(CoordinatorEntity[ZTEDataUpdateCoordinator], ScannerEntit
     """Representation of a LAN/WiFi device tracked by the ZTE router."""
 
     _attr_should_poll = False
+    # HA 2026.11+ forces scanner entities to be disabled by default; a client
+    # tracker is the whole point of this platform, so default to enabled.
+    _attr_entity_registry_enabled_default = True
 
     def __init__(self, coordinator: ZTEDataUpdateCoordinator, device: dict[str, Any]) -> None:
         super().__init__(coordinator)
         self._attr_device_info = build_client_device_info(coordinator)
         self._mac = device["mac"]
         self._attr_unique_id = f"{coordinator.entry.entry_id}_tracker_{self._mac}"
+        self._last_good_name: str | None = None
         self._update_from_device(device)
 
     def _current_device(self) -> dict[str, Any] | None:
@@ -101,6 +105,13 @@ class ZTEDeviceTracker(CoordinatorEntity[ZTEDataUpdateCoordinator], ScannerEntit
             or detail.get("alias")
             or device.get("hostname")
         )
+        # anti-downgrade cache: keep the last meaningful name when a poll
+        # hiccup returns nothing/generic, but let real renames (or clearing
+        # an alias) through as soon as the router reports a value again
+        if name and name != "unknown":
+            self._last_good_name = name
+        elif self._last_good_name:
+            name = self._last_good_name
         self._attr_name = name
         # enrich with the per-client detail the app page exposes
         # (vue_client_data): alias, IPv6 addresses, live rates, last seen
