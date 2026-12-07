@@ -35,83 +35,229 @@
   },
   "entity": {
     "sensor": {
-      "uptime": "运行时间",
-      "wan_status": "WAN 连接状态",
-      "wan_connection_type": "WAN 连接类型",
-      "wan_ip": "WAN IP 地址",
-      "wan_gateway": "WAN 网关",
-      "wan_uptime": "WAN 连接时长",
-      "wan_rx_bytes": "WAN 接收流量",
-      "wan_tx_bytes": "WAN 发送流量",
-      "ipv6_status": "IPv6 状态",
-      "ipv6_address": "IPv6 地址",
-      "dual_wan": "双 WAN 功能",
-      "ssid_2g": "2.4GHz SSID",
-      "wifi_2g_status": "2.4GHz Wi-Fi 状态",
-      "ssid_5g": "5GHz SSID",
-      "wifi_5g_status": "5GHz Wi-Fi 状态",
-      "guest_ssid_2g": "访客 2.4GHz SSID",
-      "guest_wifi_2g_status": "访客 2.4GHz Wi-Fi 状态",
-      "guest_ssid_5g": "访客 5GHz SSID",
-      "guest_wifi_5g_status": "访客 5GHz Wi-Fi 状态",
-      "led": "指示灯",
-      "auto_restart": "自动重启",
-      "connected_devices": "连接设备数",
-      "total_rx": "总接收流量",
-      "total_tx": "总发送流量",
-      "model": "设备型号",
-      "software_version": "软件版本",
-      "hardware_version": "硬件版本",
-      "manufacturer": "制造商",
-      "serial_number": "序列号",
-      "work_mode": "工作模式",
-      "mesh": "Mesh 组网",
-      "wan_mac": "WAN MAC 地址",
-      "dns": "DNS 服务器",
-      "wifi_2g_channel": "2.4GHz Wi-Fi 信道",
-      "wifi_5g_channel": "5GHz Wi-Fi 信道",
-      "wifi_2g_rate": "2.4GHz 理论速率",
-      "wifi_5g_rate": "5GHz 理论速率",
-      "compat_ssid_2g": "Wi-Fi 5 兼容网络 2.4GHz 名称",
-      "compat_ssid_5g": "Wi-Fi 5 兼容网络 5GHz 名称",
-      "wifi_timer": "Wi-Fi 定时关闭",
-      "wifi_timer_window": "Wi-Fi 定时关闭时段",
-      "ipv6_lla": "IPv6 LLA",
-      "ipv6_gateway": "IPv6 网关",
-      "wan_down_rate": "WAN 实时下行速率",
-      "wan_up_rate": "WAN 实时上行速率",
-      "wan_negotiated_speed": "WAN 协商速率",
-      "access_device_num": "接入设备总数",
-      "roam_rssi_24g": "Mesh 漫游阈值 2.4GHz",
-      "roam_rssi_5g": "Mesh 漫游阈值 5GHz",
-      "roam_legacy_sta": "老旧设备漫游",
-      "dmz_status": "DMZ 主机",
-      "ddns_status": "DDNS 状态",
-      "qos_status": "智能 QoS",
-      "port_forward_rules": "端口转发规则数",
-      "parental_devices": "家长控制设备数",
-      "band_choice": "Wi-Fi 频段优选",
-      "ntp_sync": "NTP 同步状态码",
-      "router_local_time": "路由器本地时间",
-      "firmware_date": "固件发布日期"
+      "uptime": {
+        "name": "运行时间"
+      },
+      "wan_status": {
+        "name": "WAN 连接状态"
+      },
+      "wan_connection_type": {
+        "name": "WAN 连接类型"
+      },
+      "wan_ip": {
+        "name": "WAN IP 地址"
+      },
+      "wan_gateway": {
+        "name": "WAN 网关"
+      },
+      "wan_uptime": {
+        "name": "WAN 连接时长"
+      },
+      "wan_rx_bytes": {
+        "name": "WAN 接收流量"
+      },
+      "wan_tx_bytes": {
+        "name": "WAN 发送流量"
+      },
+      "ipv6_status": {
+        "name": "IPv6 状态"
+      },
+      "ipv6_address": {
+        "name": "IPv6 地址"
+      },
+      "dual_wan": {
+        "name": "双 WAN 功能"
+      },
+      "ssid_2g": {
+        "name": "2.4GHz SSID"
+      },
+      "wifi_2g_status": {
+        "name": "2.4GHz Wi-Fi 状态"
+      },
+      "ssid_5g": {
+        "name": "5GHz SSID"
+      },
+      "wifi_5g_status": {
+        "name": "5GHz Wi-Fi 状态"
+      },
+      "guest_ssid_2g": {
+        "name": "访客 2.4GHz SSID"
+      },
+      "guest_wifi_2g_status": {
+        "name": "访客 2.4GHz Wi-Fi 状态"
+      },
+      "guest_ssid_5g": {
+        "name": "访客 5GHz SSID"
+      },
+      "guest_wifi_5g_status": {
+        "name": "访客 5GHz Wi-Fi 状态"
+      },
+      "led": {
+        "name": "指示灯"
+      },
+      "auto_restart": {
+        "name": "自动重启"
+      },
+      "connected_devices": {
+        "name": "连接设备数"
+      },
+      "total_rx": {
+        "name": "总接收流量"
+      },
+      "total_tx": {
+        "name": "总发送流量"
+      },
+      "model": {
+        "name": "设备型号"
+      },
+      "software_version": {
+        "name": "软件版本"
+      },
+      "hardware_version": {
+        "name": "硬件版本"
+      },
+      "manufacturer": {
+        "name": "制造商"
+      },
+      "serial_number": {
+        "name": "序列号"
+      },
+      "work_mode": {
+        "name": "工作模式"
+      },
+      "mesh": {
+        "name": "Mesh 组网"
+      },
+      "wan_mac": {
+        "name": "WAN MAC 地址"
+      },
+      "dns": {
+        "name": "DNS 服务器"
+      },
+      "wifi_2g_channel": {
+        "name": "2.4GHz Wi-Fi 信道"
+      },
+      "wifi_5g_channel": {
+        "name": "5GHz Wi-Fi 信道"
+      },
+      "wifi_2g_rate": {
+        "name": "2.4GHz 理论速率"
+      },
+      "wifi_5g_rate": {
+        "name": "5GHz 理论速率"
+      },
+      "compat_ssid_2g": {
+        "name": "Wi-Fi 5 兼容网络 2.4GHz 名称"
+      },
+      "compat_ssid_5g": {
+        "name": "Wi-Fi 5 兼容网络 5GHz 名称"
+      },
+      "wifi_timer": {
+        "name": "Wi-Fi 定时关闭"
+      },
+      "wifi_timer_window": {
+        "name": "Wi-Fi 定时关闭时段"
+      },
+      "ipv6_lla": {
+        "name": "IPv6 LLA"
+      },
+      "ipv6_gateway": {
+        "name": "IPv6 网关"
+      },
+      "wan_down_rate": {
+        "name": "WAN 实时下行速率"
+      },
+      "wan_up_rate": {
+        "name": "WAN 实时上行速率"
+      },
+      "wan_negotiated_speed": {
+        "name": "WAN 协商速率"
+      },
+      "access_device_num": {
+        "name": "接入设备总数"
+      },
+      "roam_rssi_24g": {
+        "name": "Mesh 漫游阈值 2.4GHz"
+      },
+      "roam_rssi_5g": {
+        "name": "Mesh 漫游阈值 5GHz"
+      },
+      "roam_legacy_sta": {
+        "name": "老旧设备漫游"
+      },
+      "dmz_status": {
+        "name": "DMZ 主机"
+      },
+      "ddns_status": {
+        "name": "DDNS 状态"
+      },
+      "qos_status": {
+        "name": "智能 QoS"
+      },
+      "port_forward_rules": {
+        "name": "端口转发规则数"
+      },
+      "parental_devices": {
+        "name": "家长控制设备数"
+      },
+      "band_choice": {
+        "name": "Wi-Fi 频段优选"
+      },
+      "ntp_sync": {
+        "name": "NTP 同步状态码"
+      },
+      "router_local_time": {
+        "name": "路由器本地时间"
+      },
+      "firmware_date": {
+        "name": "固件发布日期"
+      }
     },
     "switch": {
-      "dual_band_sync": "Wi-Fi 双频合一",
-      "mlo": "Wi-Fi 频段聚合 (MLO)",
-      "wifi_2g": "2.4GHz Wi-Fi",
-      "hide_2g": "隐藏 2.4GHz SSID",
-      "wifi_5g": "5GHz Wi-Fi",
-      "hide_5g": "隐藏 5GHz SSID",
-      "guest_wifi_2g": "访客 2.4GHz Wi-Fi",
-      "guest_wifi_5g": "访客 5GHz Wi-Fi",
-      "mumimo": "MU-MIMO",
-      "pause_tracker": "暂停轮询",
-      "wifi5_compat": "Wi-Fi 5 兼容网络",
-      "wifi5_compat_2g": "Wi-Fi 5 兼容网络 2.4GHz",
-      "wifi5_compat_5g": "Wi-Fi 5 兼容网络 5GHz"
+      "dual_band_sync": {
+        "name": "Wi-Fi 双频合一"
+      },
+      "mlo": {
+        "name": "Wi-Fi 频段聚合 (MLO)"
+      },
+      "wifi_2g": {
+        "name": "2.4GHz Wi-Fi"
+      },
+      "hide_2g": {
+        "name": "隐藏 2.4GHz SSID"
+      },
+      "wifi_5g": {
+        "name": "5GHz Wi-Fi"
+      },
+      "hide_5g": {
+        "name": "隐藏 5GHz SSID"
+      },
+      "guest_wifi_2g": {
+        "name": "访客 2.4GHz Wi-Fi"
+      },
+      "guest_wifi_5g": {
+        "name": "访客 5GHz Wi-Fi"
+      },
+      "mumimo": {
+        "name": "MU-MIMO"
+      },
+      "pause_tracker": {
+        "name": "暂停轮询"
+      },
+      "wifi5_compat": {
+        "name": "Wi-Fi 5 兼容网络"
+      },
+      "wifi5_compat_2g": {
+        "name": "Wi-Fi 5 兼容网络 2.4GHz"
+      },
+      "wifi5_compat_5g": {
+        "name": "Wi-Fi 5 兼容网络 5GHz"
+      }
     },
     "button": {
-      "reboot": "重启路由器"
+      "reboot": {
+        "name": "重启路由器"
+      }
     }
   }
 }

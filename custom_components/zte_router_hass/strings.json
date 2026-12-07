@@ -35,67 +35,181 @@
   },
   "entity": {
     "sensor": {
-      "uptime": "Uptime",
-      "wan_status": "WAN connection status",
-      "wan_connection_type": "WAN connection type",
-      "wan_ip": "WAN IP address",
-      "wan_gateway": "WAN gateway",
-      "wan_uptime": "WAN uptime",
-      "wan_rx_bytes": "WAN received",
-      "wan_tx_bytes": "WAN sent",
-      "ipv6_status": "IPv6 status",
-      "ipv6_address": "IPv6 address",
-      "dual_wan": "Dual WAN",
-      "ssid_2g": "2.4GHz SSID",
-      "wifi_2g_status": "2.4GHz WiFi status",
-      "ssid_5g": "5GHz SSID",
-      "wifi_5g_status": "5GHz WiFi status",
-      "guest_ssid_2g": "Guest 2.4GHz SSID",
-      "guest_wifi_2g_status": "Guest 2.4GHz WiFi status",
-      "guest_ssid_5g": "Guest 5GHz SSID",
-      "guest_wifi_5g_status": "Guest 5GHz WiFi status",
-      "led": "LED indicator",
-      "auto_restart": "Auto restart",
-      "connected_devices": "Connected devices",
-      "total_rx": "Total received",
-      "total_tx": "Total sent",
-      "model": "Model",
-      "software_version": "Firmware version",
-      "hardware_version": "Hardware version",
-      "manufacturer": "Manufacturer",
-      "serial_number": "Serial number",
-      "work_mode": "Working mode",
-      "mesh": "Mesh",
-      "wan_mac": "WAN MAC address",
-      "dns": "DNS servers",
-      "wifi_2g_channel": "2.4GHz channel",
-      "wifi_5g_channel": "5GHz channel",
-      "wifi_2g_rate": "2.4GHz max rate",
-      "wifi_5g_rate": "5GHz max rate",
-      "compat_ssid_2g": "Wi-Fi 5 compat 2.4GHz name",
-      "compat_ssid_5g": "Wi-Fi 5 compat 5GHz name",
-      "wifi_timer": "Wi-Fi schedule",
-      "wifi_timer_window": "Wi-Fi schedule window",
-      "ipv6_lla": "IPv6 LLA",
-      "ipv6_gateway": "IPv6 gateway"
+      "uptime": {
+        "name": "Uptime"
+      },
+      "wan_status": {
+        "name": "WAN connection status"
+      },
+      "wan_connection_type": {
+        "name": "WAN connection type"
+      },
+      "wan_ip": {
+        "name": "WAN IP address"
+      },
+      "wan_gateway": {
+        "name": "WAN gateway"
+      },
+      "wan_uptime": {
+        "name": "WAN uptime"
+      },
+      "wan_rx_bytes": {
+        "name": "WAN received"
+      },
+      "wan_tx_bytes": {
+        "name": "WAN sent"
+      },
+      "ipv6_status": {
+        "name": "IPv6 status"
+      },
+      "ipv6_address": {
+        "name": "IPv6 address"
+      },
+      "dual_wan": {
+        "name": "Dual WAN"
+      },
+      "ssid_2g": {
+        "name": "2.4GHz SSID"
+      },
+      "wifi_2g_status": {
+        "name": "2.4GHz WiFi status"
+      },
+      "ssid_5g": {
+        "name": "5GHz SSID"
+      },
+      "wifi_5g_status": {
+        "name": "5GHz WiFi status"
+      },
+      "guest_ssid_2g": {
+        "name": "Guest 2.4GHz SSID"
+      },
+      "guest_wifi_2g_status": {
+        "name": "Guest 2.4GHz WiFi status"
+      },
+      "guest_ssid_5g": {
+        "name": "Guest 5GHz SSID"
+      },
+      "guest_wifi_5g_status": {
+        "name": "Guest 5GHz WiFi status"
+      },
+      "led": {
+        "name": "LED indicator"
+      },
+      "auto_restart": {
+        "name": "Auto restart"
+      },
+      "connected_devices": {
+        "name": "Connected devices"
+      },
+      "total_rx": {
+        "name": "Total received"
+      },
+      "total_tx": {
+        "name": "Total sent"
+      },
+      "model": {
+        "name": "Model"
+      },
+      "software_version": {
+        "name": "Firmware version"
+      },
+      "hardware_version": {
+        "name": "Hardware version"
+      },
+      "manufacturer": {
+        "name": "Manufacturer"
+      },
+      "serial_number": {
+        "name": "Serial number"
+      },
+      "work_mode": {
+        "name": "Working mode"
+      },
+      "mesh": {
+        "name": "Mesh"
+      },
+      "wan_mac": {
+        "name": "WAN MAC address"
+      },
+      "dns": {
+        "name": "DNS servers"
+      },
+      "wifi_2g_channel": {
+        "name": "2.4GHz channel"
+      },
+      "wifi_5g_channel": {
+        "name": "5GHz channel"
+      },
+      "wifi_2g_rate": {
+        "name": "2.4GHz max rate"
+      },
+      "wifi_5g_rate": {
+        "name": "5GHz max rate"
+      },
+      "compat_ssid_2g": {
+        "name": "Wi-Fi 5 compat 2.4GHz name"
+      },
+      "compat_ssid_5g": {
+        "name": "Wi-Fi 5 compat 5GHz name"
+      },
+      "wifi_timer": {
+        "name": "Wi-Fi schedule"
+      },
+      "wifi_timer_window": {
+        "name": "Wi-Fi schedule window"
+      },
+      "ipv6_lla": {
+        "name": "IPv6 LLA"
+      },
+      "ipv6_gateway": {
+        "name": "IPv6 gateway"
+      }
     },
     "switch": {
-      "dual_band_sync": "WiFi dual band sync",
-      "mlo": "WiFi MLO aggregation",
-      "wifi_2g": "2.4GHz WiFi",
-      "hide_2g": "Hide 2.4GHz SSID",
-      "wifi_5g": "5GHz WiFi",
-      "hide_5g": "Hide 5GHz SSID",
-      "guest_wifi_2g": "Guest 2.4GHz WiFi",
-      "guest_wifi_5g": "Guest 5GHz WiFi",
-      "mumimo": "MU-MIMO",
-      "pause_tracker": "暂停轮询",
-      "wifi5_compat": "Wi-Fi 5 compatibility network",
-      "wifi5_compat_2g": "Wi-Fi 5 compatibility network 2.4GHz",
-      "wifi5_compat_5g": "Wi-Fi 5 compatibility network 5GHz"
+      "dual_band_sync": {
+        "name": "WiFi dual band sync"
+      },
+      "mlo": {
+        "name": "WiFi MLO aggregation"
+      },
+      "wifi_2g": {
+        "name": "2.4GHz WiFi"
+      },
+      "hide_2g": {
+        "name": "Hide 2.4GHz SSID"
+      },
+      "wifi_5g": {
+        "name": "5GHz WiFi"
+      },
+      "hide_5g": {
+        "name": "Hide 5GHz SSID"
+      },
+      "guest_wifi_2g": {
+        "name": "Guest 2.4GHz WiFi"
+      },
+      "guest_wifi_5g": {
+        "name": "Guest 5GHz WiFi"
+      },
+      "mumimo": {
+        "name": "MU-MIMO"
+      },
+      "pause_tracker": {
+        "name": "暂停轮询"
+      },
+      "wifi5_compat": {
+        "name": "Wi-Fi 5 compatibility network"
+      },
+      "wifi5_compat_2g": {
+        "name": "Wi-Fi 5 compatibility network 2.4GHz"
+      },
+      "wifi5_compat_5g": {
+        "name": "Wi-Fi 5 compatibility network 5GHz"
+      }
     },
     "button": {
-      "reboot": "Reboot"
+      "reboot": {
+        "name": "Reboot"
+      }
     }
   }
 }
