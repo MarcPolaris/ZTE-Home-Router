@@ -340,7 +340,7 @@ flowchart LR
 
 ### Supported models
 
-> **Scope**: this integration targets ZTE **home Wi-Fi routers** — dual-band, Wi-Fi 6 / Wi-Fi 7 consumer routers. ZTE **5G CPE** models (MC801A / MC888 / MC889 / G5 Ultra) are covered by a different project, [Kajkac/ZTE-MC-Home-assistant-repo](https://github.com/Kajkac/ZTE-MC-Home-assistant-repo).
+> **Scope**: this integration targets ZTE **home Wi-Fi routers** — dual-band, Wi-Fi 6 / Wi-Fi 7 consumer routers.
 
 **✅ Verified**
 
