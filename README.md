@@ -39,7 +39,6 @@
 | [自动化示例](#自动化示例) | 开箱即用的 YAML 片段 |
 | [工作原理与注意事项](#工作原理与注意事项) | 会话抢占、表单提交等内部机制 |
 | [常见问题](#常见问题) | 常见现象与处理办法 |
-| [更新记录](#更新记录) | 版本更新说明 |
 
 ### 架构
 
@@ -268,12 +267,6 @@ logger:
     custom_components.zte_router_hass: debug
 ```
 
-### 更新记录
-
-#### v1.0.3
-
-- 终端跟踪实体从主路由设备的「诊断」区移入独立子设备「XX路由器 接入设备」，设备页不再被上百个 tracker 挤满。Home Assistant 会把这类子设备统一显示在「已连接的设备」分组下。实体 ID 与 unique_id 均未改变。
-
 ### 致谢与免责
 
 - 灵感来自 [juacas/zte_tracker](https://github.com/juacas/zte_tracker)（中兴路由器设备跟踪）。本项目最初只是想在其基础上补上 Wi-Fi 控制与 WAN 监控。
@@ -308,7 +301,6 @@ The protocol was reverse-engineered from the ZTE Vue web console (`?_type=...&_t
 | [Automation examples](#automation-examples) | Ready-to-use YAML snippets |
 | [How it works](#how-it-works) | Session preemption, form writes and other internals |
 | [Troubleshooting](#troubleshooting) | Common symptoms and fixes |
-| [Changelog](#changelog) | Release notes |
 
 ### Architecture
 
@@ -534,12 +526,6 @@ logger:
   logs:
     custom_components.zte_router_hass: debug
 ```
-
-### Changelog
-
-#### v1.0.3
-
-- Client trackers now live under a dedicated child device named `<router> 接入设备` (Connected devices) instead of cluttering the main router's Diagnostic section. Home Assistant groups these child devices under the built-in "Connected devices" heading on the device page; no entity IDs or unique IDs changed.
 
 ### Credits & disclaimer
 
