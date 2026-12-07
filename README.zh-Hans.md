@@ -1,7 +1,24 @@
+<div align="center">
+
 # 中兴家用路由器
 
-**简体中文** | [English](README.md)
+**A first-class Home Assistant integration for ZTE home Wi-Fi routers**<br>
+**中兴家用路由器 · Home Assistant 深度集成**
 
+*Local-first · No cloud · No MQTT · No firmware modification*
+
+[![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://github.com/hacs/integration)
+[![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2025.10%2B-41BDF5.svg)](https://www.home-assistant.io/)
+[![Version](https://img.shields.io/github/v/release/MarcPolaris/ZTE-Home-Router)](https://github.com/MarcPolaris/ZTE-Home-Router/releases)
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+[![Open in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=MarcPolaris&repository=ZTE-Home-Router&category=integration)
+
+**简体中文** | [English](README.md)
+</div>
+
+
+---
 
 让一台中兴家用路由器在 Home Assistant 里成为功能完备的设备：每个连网终端变成跟踪实体，每个射频和 SSID 变成开关，WAN / Wi-Fi 健康状况变成传感器。全程走局域网，不经过云端，不搭 MQTT 桥，也不改路由器固件。
 
