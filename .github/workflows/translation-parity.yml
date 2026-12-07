@@ -16,6 +16,7 @@ on:
       - "custom_components/zte_router_hass/translations/**"
       - "scripts/check_translation_parity.py"
       - ".github/workflows/translation-parity.yml"
+  workflow_dispatch:
 
 permissions:
   contents: read
