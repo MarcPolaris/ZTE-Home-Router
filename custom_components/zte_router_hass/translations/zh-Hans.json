@@ -10,6 +10,14 @@
           "password": "密码",
           "name": "设备名称（可选）"
         }
+      },
+      "reauth_confirm": {
+        "title": "重新认证",
+        "description": "路由器 {host} 的密码已不被接受，请重新输入凭据。",
+        "data": {
+          "username": "用户名",
+          "password": "密码"
+        }
       }
     },
     "error": {
@@ -18,7 +26,8 @@
       "unknown": "未知错误。"
     },
     "abort": {
-      "already_configured": "该路由器已配置。"
+      "already_configured": "该路由器已配置。",
+      "reauth_successful": "凭据已成功更新。"
     }
   },
   "options": {
@@ -93,7 +102,7 @@
         "name": "访客 5GHz Wi-Fi 状态"
       },
       "led": {
-        "name": "指示灯"
+        "name": "指示灯定时"
       },
       "auto_restart": {
         "name": "自动重启"

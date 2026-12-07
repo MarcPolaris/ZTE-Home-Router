@@ -10,6 +10,14 @@
           "password": "Password",
           "name": "Device name (optional)"
         }
+      },
+      "reauth_confirm": {
+        "title": "Re-authenticate",
+        "description": "The password for the router {host} is no longer accepted. Please enter the credentials again.",
+        "data": {
+          "username": "Username",
+          "password": "Password"
+        }
       }
     },
     "error": {
@@ -18,7 +26,8 @@
       "unknown": "Unexpected error."
     },
     "abort": {
-      "already_configured": "This router is already configured."
+      "already_configured": "This router is already configured.",
+      "reauth_successful": "Authentication was successfully updated."
     }
   },
   "options": {

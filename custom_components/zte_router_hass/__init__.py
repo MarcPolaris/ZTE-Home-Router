@@ -6,7 +6,7 @@ import logging
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_HOST, CONF_PASSWORD, CONF_USERNAME, Platform
 from homeassistant.core import HomeAssistant
-from homeassistant.exceptions import ConfigEntryNotReady
+from homeassistant.exceptions import ConfigEntryAuthFailed, ConfigEntryNotReady
 
 from .const import DOMAIN
 from .coordinator import ZTEDataUpdateCoordinator
@@ -26,7 +26,10 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     )
     try:
         await hass.async_add_executor_job(client.login)
-    except (ZTEAuthError, ZTEConnectionError) as err:
+    except ZTEAuthError as err:
+        # trigger the reauth flow instead of endless retry with bad credentials
+        raise ConfigEntryAuthFailed(err) from err
+    except ZTEConnectionError as err:
         raise ConfigEntryNotReady(err) from err
 
     coordinator = ZTEDataUpdateCoordinator(hass, entry, client)
@@ -42,7 +45,9 @@ async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Unload a config entry."""
     unload_ok = await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
     if unload_ok:
-        hass.data[DOMAIN].pop(entry.entry_id, None)
+        coordinator = hass.data[DOMAIN].pop(entry.entry_id, None)
+        if coordinator is not None:
+            await hass.async_add_executor_job(coordinator.client.close)
     return unload_ok
 
 

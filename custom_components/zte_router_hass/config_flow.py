@@ -44,7 +44,10 @@ async def validate_input(hass, data):
         username=data[CONF_USERNAME],
         password=data[CONF_PASSWORD],
     )
-    info = await hass.async_add_executor_job(client.get_device_info)
+    try:
+        info = await hass.async_add_executor_job(client.get_device_info)
+    finally:
+        await hass.async_add_executor_job(client.close)
     return {
         "serial_number": info.get("serial_number") or data[CONF_HOST],
         "model": info.get("model") or "ZTE Router",
@@ -88,6 +91,47 @@ class ZTERouterConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     @callback
     def async_get_options_flow(config_entry):
         return ZTEOptionsFlowHandler()
+
+    async def async_step_reauth(self, entry_data: dict[str, Any]) -> FlowResult:
+        """Start a reauth flow after credentials stopped working."""
+        return await self.async_step_reauth_confirm()
+
+    async def async_step_reauth_confirm(
+        self, user_input: dict[str, Any] | None = None
+    ) -> FlowResult:
+        """Confirm credentials and update the config entry."""
+        errors: dict[str, str] = {}
+        reauth_entry = self._get_reauth_entry()
+        if user_input is not None:
+            data = {**reauth_entry.data, **user_input}
+            try:
+                await validate_input(self.hass, data)
+            except ZTEAuthError:
+                errors["base"] = "invalid_auth"
+            except ZTEConnectionError:
+                errors["base"] = "cannot_connect"
+            except Exception:  # noqa: BLE001
+                _LOGGER.exception("Unexpected exception in reauth flow")
+                errors["base"] = "unknown"
+            else:
+                self.hass.config_entries.async_update_entry(reauth_entry, data=data)
+                await self.hass.config_entries.async_reload(reauth_entry.entry_id)
+                return self.async_abort(reason="reauth_successful")
+
+        return self.async_show_form(
+            step_id="reauth_confirm",
+            data_schema=vol.Schema(
+                {
+                    vol.Required(
+                        CONF_USERNAME,
+                        default=reauth_entry.data.get(CONF_USERNAME, DEFAULT_USERNAME),
+                    ): str,
+                    vol.Required(CONF_PASSWORD): str,
+                }
+            ),
+            errors=errors,
+            description_placeholders={"host": reauth_entry.data[CONF_HOST]},
+        )
 
 
 class ZTEOptionsFlowHandler(config_entries.OptionsFlow):

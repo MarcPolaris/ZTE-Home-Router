@@ -25,7 +25,6 @@ BUTTONS: tuple[ZTEButtonDescription, ...] = (
     ZTEButtonDescription(
         key="reboot",
         translation_key="reboot",
-        name="重启路由器",
         icon="mdi:restart",
         method="reboot",
     ),

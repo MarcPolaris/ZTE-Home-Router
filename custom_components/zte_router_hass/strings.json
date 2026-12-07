@@ -10,6 +10,14 @@
           "password": "Password",
           "name": "Device name (optional)"
         }
+      },
+      "reauth_confirm": {
+        "title": "Re-authenticate",
+        "description": "The password for the router {host} is no longer accepted. Please enter the credentials again.",
+        "data": {
+          "username": "Username",
+          "password": "Password"
+        }
       }
     },
     "error": {
@@ -18,7 +26,8 @@
       "unknown": "Unexpected error."
     },
     "abort": {
-      "already_configured": "This router is already configured."
+      "already_configured": "This router is already configured.",
+      "reauth_successful": "Authentication was successfully updated."
     }
   },
   "options": {
@@ -107,32 +116,53 @@
       "total_tx": {
         "name": "Total sent"
       },
-      "model": {
-        "name": "Model"
+      "wan_down_rate": {
+        "name": "WAN 实时下行速率"
       },
-      "software_version": {
-        "name": "Firmware version"
+      "wan_up_rate": {
+        "name": "WAN 实时上行速率"
       },
-      "hardware_version": {
-        "name": "Hardware version"
+      "wan_negotiated_speed": {
+        "name": "WAN 协商速率"
       },
-      "manufacturer": {
-        "name": "Manufacturer"
+      "access_device_num": {
+        "name": "接入设备总数"
       },
-      "serial_number": {
-        "name": "Serial number"
+      "roam_rssi_24g": {
+        "name": "Mesh 漫游阈值 2.4GHz"
       },
-      "work_mode": {
-        "name": "Working mode"
+      "roam_rssi_5g": {
+        "name": "Mesh 漫游阈值 5GHz"
       },
-      "mesh": {
-        "name": "Mesh"
+      "roam_legacy_sta": {
+        "name": "老旧设备漫游"
       },
-      "wan_mac": {
-        "name": "WAN MAC address"
+      "dmz_status": {
+        "name": "DMZ 主机"
       },
-      "dns": {
-        "name": "DNS servers"
+      "ddns_status": {
+        "name": "DDNS 状态"
+      },
+      "qos_status": {
+        "name": "智能 QoS"
+      },
+      "port_forward_rules": {
+        "name": "端口转发规则数"
+      },
+      "parental_devices": {
+        "name": "家长控制设备数"
+      },
+      "band_choice": {
+        "name": "Wi-Fi 频段优选"
+      },
+      "ntp_sync": {
+        "name": "NTP 同步状态码"
+      },
+      "router_local_time": {
+        "name": "路由器本地时间"
+      },
+      "firmware_date": {
+        "name": "固件发布日期"
       },
       "wifi_2g_channel": {
         "name": "2.4GHz channel"
@@ -163,6 +193,33 @@
       },
       "ipv6_gateway": {
         "name": "IPv6 gateway"
+      },
+      "model": {
+        "name": "Model"
+      },
+      "software_version": {
+        "name": "Firmware version"
+      },
+      "hardware_version": {
+        "name": "Hardware version"
+      },
+      "manufacturer": {
+        "name": "Manufacturer"
+      },
+      "serial_number": {
+        "name": "Serial number"
+      },
+      "work_mode": {
+        "name": "Working mode"
+      },
+      "mesh": {
+        "name": "Mesh"
+      },
+      "wan_mac": {
+        "name": "WAN MAC address"
+      },
+      "dns": {
+        "name": "DNS servers"
       }
     },
     "switch": {

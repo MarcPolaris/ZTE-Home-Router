@@ -8,6 +8,7 @@ from typing import Any
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_HOST
 from homeassistant.core import HomeAssistant
+from homeassistant.exceptions import ConfigEntryAuthFailed
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
 from .const import (
@@ -78,7 +79,8 @@ class ZTEDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             data.update(fast)
             return data
         except ZTEAuthError as err:
-            raise UpdateFailed(f"Authentication error: {err}") from err
+            # surface the reauth flow instead of a plain update failure
+            raise ConfigEntryAuthFailed(f"Authentication error: {err}") from err
         except (ZTEConnectionError, ZTECommandError) as err:
             raise UpdateFailed(f"Error communicating with router: {err}") from err
 

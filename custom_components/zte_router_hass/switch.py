@@ -34,7 +34,6 @@ SWITCHES: tuple[ZTESwitchDescription, ...] = (
     ZTESwitchDescription(
         key="dual_band_sync",
         translation_key="dual_band_sync",
-        name="Wi-Fi 双频合一",
         icon="mdi:access-point-network",
         is_on_fn=lambda d: dig(d, "wifi", "dual_band_sync", default=False),
         turn_on_fn="main_wifi_dual_on",
@@ -43,7 +42,6 @@ SWITCHES: tuple[ZTESwitchDescription, ...] = (
     ZTESwitchDescription(
         key="mlo",
         translation_key="mlo",
-        name="Wi-Fi 频段聚合 (MLO)",
         icon="mdi:lan-connect",
         is_on_fn=lambda d: dig(d, "wifi", "mlo_enabled", default=False),
         turn_on_fn="main_wifi_mlo_on",
@@ -52,7 +50,6 @@ SWITCHES: tuple[ZTESwitchDescription, ...] = (
     ZTESwitchDescription(
         key="wifi_2g",
         translation_key="wifi_2g",
-        name="2.4GHz Wi-Fi",
         icon="mdi:wifi",
         is_on_fn=lambda d: dig(d, "wifi", "main", "2.4ghz", "enabled", default=False),
         turn_on_fn="main_wifi_2g_on",
@@ -61,7 +58,6 @@ SWITCHES: tuple[ZTESwitchDescription, ...] = (
     ZTESwitchDescription(
         key="hide_2g",
         translation_key="hide_2g",
-        name="隐藏 2.4GHz SSID",
         icon="mdi:wifi-off",
         is_on_fn=lambda d: dig(d, "wifi", "main", "2.4ghz", "hidden", default=False),
         turn_on_fn="main_wifi_hide2g_on",
@@ -70,7 +66,6 @@ SWITCHES: tuple[ZTESwitchDescription, ...] = (
     ZTESwitchDescription(
         key="wifi_5g",
         translation_key="wifi_5g",
-        name="5GHz Wi-Fi",
         icon="mdi:wifi",
         is_on_fn=lambda d: dig(d, "wifi", "main", "5ghz", "enabled", default=False),
         turn_on_fn="main_wifi_5g_on",
@@ -79,7 +74,6 @@ SWITCHES: tuple[ZTESwitchDescription, ...] = (
     ZTESwitchDescription(
         key="hide_5g",
         translation_key="hide_5g",
-        name="隐藏 5GHz SSID",
         icon="mdi:wifi-off",
         is_on_fn=lambda d: dig(d, "wifi", "main", "5ghz", "hidden", default=False),
         turn_on_fn="main_wifi_hide5g_on",
@@ -88,7 +82,6 @@ SWITCHES: tuple[ZTESwitchDescription, ...] = (
     ZTESwitchDescription(
         key="guest_wifi_2g",
         translation_key="guest_wifi_2g",
-        name="访客 2.4GHz Wi-Fi",
         icon="mdi:wifi-strength-2",
         is_on_fn=lambda d: dig(d, "guest_wifi", "2.4ghz", "enabled", default=False),
         turn_on_fn="guest_2g_on",
@@ -97,7 +90,6 @@ SWITCHES: tuple[ZTESwitchDescription, ...] = (
     ZTESwitchDescription(
         key="guest_wifi_5g",
         translation_key="guest_wifi_5g",
-        name="访客 5GHz Wi-Fi",
         icon="mdi:wifi-strength-4",
         is_on_fn=lambda d: dig(d, "guest_wifi", "5ghz", "enabled", default=False),
         turn_on_fn="guest_5g_on",
@@ -106,7 +98,6 @@ SWITCHES: tuple[ZTESwitchDescription, ...] = (
     ZTESwitchDescription(
         key="wifi5_compat",
         translation_key="wifi5_compat",
-        name="Wi-Fi 5 兼容网络",
         icon="mdi:wifi-cog",
         is_on_fn=lambda d: dig(d, "wifi_compat", "force_wifi", default=False),
         turn_on_fn="compat_on",
@@ -116,7 +107,6 @@ SWITCHES: tuple[ZTESwitchDescription, ...] = (
     ZTESwitchDescription(
         key="wifi5_compat_2g",
         translation_key="wifi5_compat_2g",
-        name="Wi-Fi 5 兼容网络 2.4GHz",
         icon="mdi:wifi-plus",
         # the router keeps the band Enable flags while the master switch is
         # off, but the SSIDs only broadcast when ForceWiFi is on: report the
@@ -133,7 +123,6 @@ SWITCHES: tuple[ZTESwitchDescription, ...] = (
     ZTESwitchDescription(
         key="wifi5_compat_5g",
         translation_key="wifi5_compat_5g",
-        name="Wi-Fi 5 兼容网络 5GHz",
         icon="mdi:wifi-plus",
         is_on_fn=lambda d: (
             dig(d, "wifi_compat", "force_wifi", default=False)
@@ -146,7 +135,6 @@ SWITCHES: tuple[ZTESwitchDescription, ...] = (
     ZTESwitchDescription(
         key="mumimo",
         translation_key="mumimo",
-        name="MU-MIMO",
         icon="mdi:radar",
         is_on_fn=lambda d: dig(d, KEY_MUMIMO, "mumimo", default=False),
         turn_on_fn="mumimo_on",

@@ -176,6 +176,9 @@ class ZTERouterClient:
         # response first. See _refresh_token().
         self._token_from_login = False
         self._logged_in = False
+        # token of the request that _post actually sent (updated on every
+        # internal retry); GetPassword decryption must use this one
+        self._last_post_token = ""
         # RLock: every HTTP round trip (GET/POST) is serialized, including the
         # token rotation done by the response hook and any re-login retries.
         # The router rotates X_XSRF_TOKEN on EVERY response, so a control
@@ -231,6 +234,19 @@ class ZTERouterClient:
     def _is_html(self, text: str) -> bool:
         return bool(re.match(r"\s*(<!DOCTYPE|<html)", text, re.I))
 
+    @staticmethod
+    def _to_int(value: Any, default: int = 0) -> int:
+        """Lenient int conversion.
+
+        The firmware occasionally returns junk in counter fields ("-", " ",
+        "N/A"); those must degrade to the default instead of raising and
+        failing the whole polling round.
+        """
+        try:
+            return int(float(str(value).strip()))
+        except (TypeError, ValueError):
+            return default
+
     def _get(self, tag: str, rtype: str = T_VUE) -> dict[str, Any]:
         url = f"{self.base_url}/?_type={rtype}&_tag={tag}&_={int(time.time() * 1000)}"
         with self._lock:
@@ -255,12 +271,16 @@ class ZTERouterClient:
                 self._refresh_token()
             body = dict(form)
             body["_sessionTOKEN"] = self._token
+            # token the router will use to encrypt GetPassword payloads in
+            # this request (may change on the internal retries below)
+            self._last_post_token = self._token
             response = self._session.post(url, data=body, timeout=self.timeout)
             text = response.text
             if self._is_html(text):
                 self.login()
                 self._refresh_token()
                 body["_sessionTOKEN"] = self._token
+                self._last_post_token = self._token
                 response = self._session.post(url, data=body, timeout=self.timeout)
                 text = response.text
                 if self._is_html(text):
@@ -273,6 +293,7 @@ class ZTERouterClient:
                 self.login()
                 self._refresh_token()
                 body["_sessionTOKEN"] = self._token
+                self._last_post_token = self._token
                 response = self._session.post(url, data=body, timeout=self.timeout)
                 data = self._decode_body(response.text)
                 error_id = str(data.get("IF_ERRORID", data.get("code", "0")))
@@ -392,10 +413,10 @@ class ZTERouterClient:
 
     def _get_plaintext_password(self, inst_id: str) -> str:
         """Fetch and decrypt a WiFi passphrase (e.g. DEV.WIFI.AP1)."""
-        # the passphrase is AES-encrypted with the token that was current at
-        # request time, so the token must be captured atomically with the POST
+        # _post may re-login and retry internally, rotating the token; the
+        # router encrypts KeyPassphrase with the token of the request that
+        # was finally accepted, so decode with _last_post_token
         with self._lock:
-            token_at_call = self._token
             result = self._post(
                 TAG_CFG_PASSWORD,
                 {
@@ -405,6 +426,7 @@ class ZTERouterClient:
                     "PASSTYPE": "PSK",
                 },
             )
+            token_used = self._last_post_token
         encrypted = None
         for instance in result.get("instances", []):
             if "KeyPassphrase" in instance:
@@ -415,7 +437,19 @@ class ZTERouterClient:
                 encrypted = arr[0].get("KeyPassphrase")
         if not encrypted:
             raise ZTECommandError("GetPassword returned no KeyPassphrase")
-        return self._decode_para(encrypted, token_at_call)
+        plaintext = self._decode_para(encrypted, token_used)
+        # refuse garbage: a token mismatch decodes to replacement chars /
+        # control bytes, and writing that back would kill the whole Wi-Fi
+        if (
+            "\ufffd" in plaintext
+            or any(not ch.isprintable() for ch in plaintext)
+            or not 5 <= len(plaintext) <= 64
+        ):
+            raise ZTECommandError(
+                "GetPassword decryption failed (token mismatch?); "
+                "refusing to return garbage"
+            )
+        return plaintext
 
     def _encrypted_password_block(self, plaintext: str) -> tuple[str, str]:
         """Encrypt a passphrase: returns (encrypted_value, encode_key)."""
@@ -440,10 +474,7 @@ class ZTERouterClient:
                 if instance.get("HardwareVer"):
                     info["hardware_version"] = instance["HardwareVer"]
                 if instance.get("UpTime"):
-                    try:
-                        info["uptime_seconds"] = int(float(instance["UpTime"]))
-                    except ValueError:
-                        pass
+                    info["uptime_seconds"] = self._to_int(instance["UpTime"])
                 if instance.get("ManuFacturer"):
                     info["manufacturer"] = instance["ManuFacturer"]
                 if instance.get("SerialNumber"):
@@ -471,10 +502,10 @@ class ZTERouterClient:
                         "wan_type": instance.get("WANCTYPE", ""),
                         "status": instance.get("Status", ""),
                         "vlan_id": instance.get("VLANID", "0"),
-                        "rx_bytes": int(float(instance.get("RxBytes", 0) or 0)),
-                        "tx_bytes": int(float(instance.get("TxBytes", 0) or 0)),
-                        "rx_packets": int(float(instance.get("RxPackets", 0) or 0)),
-                        "tx_packets": int(float(instance.get("TxPackets", 0) or 0)),
+                        "rx_bytes": self._to_int(instance.get("RxBytes")),
+                        "tx_bytes": self._to_int(instance.get("TxBytes")),
+                        "rx_packets": self._to_int(instance.get("RxPackets")),
+                        "tx_packets": self._to_int(instance.get("TxPackets")),
                     }
                 )
             elif "WANPortStatus" in instance:
@@ -497,7 +528,7 @@ class ZTERouterClient:
                         "dns2": instance.get("DNS2", ""),
                         "dns3": instance.get("DNS3", ""),
                         "mac_address": instance.get("MacAddr", ""),
-                        "wan_uptime_seconds": int(float(instance.get("UpTime", 0) or 0)),
+                        "wan_uptime_seconds": self._to_int(instance.get("UpTime")),
                     }
                 )
             if instance.get("IpMode") in ("Both", "IPv6") or "ConnStatus6" in instance:
@@ -507,7 +538,7 @@ class ZTERouterClient:
                     "global_address": instance.get("Gua1", ""),
                     "gateway": instance.get("Gateway6", ""),
                     "ip_mode": instance.get("IpMode", ""),
-                    "uptime_seconds": int(float(instance.get("UpTimeV6", 0) or 0)),
+                    "uptime_seconds": self._to_int(instance.get("UpTimeV6")),
                 }
         return wan
 
@@ -673,8 +704,8 @@ class ZTERouterClient:
                     "online_time": instance.get("OnlineTime", ""),
                     "down_speed": float(instance.get("DownloadSpeed", 0) or 0),
                     "up_speed": float(instance.get("UploadSpeed", 0) or 0),
-                    "rx_bytes": int(float(instance.get("BytesReceived", 0) or 0)),
-                    "tx_bytes": int(float(instance.get("BytesSend", 0) or 0)),
+                    "rx_bytes": self._to_int(instance.get("BytesReceived")),
+                    "tx_bytes": self._to_int(instance.get("BytesSend")),
                 }
             )
         return devices
@@ -684,7 +715,7 @@ class ZTERouterClient:
         self._ensure_login()
         try:
             data = self._get(TAG_TOPO)
-        except (ZTEConnectionError, ZTECommandError):
+        except (ZTEConnectionError, ZTECommandError, ValueError, TypeError):
             return {}
         topo: dict[str, Any] = {"controller": {}, "agents": []}
         controller = data.get("controllerData") or {}
@@ -946,7 +977,7 @@ class ZTERouterClient:
         self._ensure_login()
         try:
             data = self._get(TAG_ETHPORT)
-        except (ZTEConnectionError, ZTECommandError):
+        except (ZTEConnectionError, ZTECommandError, ValueError, TypeError):
             return {}
         ports: dict[str, Any] = {}
         for instance in data.get("instances", []):
@@ -1068,12 +1099,12 @@ class ZTERouterClient:
         for key, reader in readers.items():
             try:
                 state[key] = reader()
-            except (ZTEConnectionError, ZTECommandError) as err:
+            except (ZTEConnectionError, ZTECommandError, ValueError, TypeError) as err:
                 _LOGGER.debug("Fast poll failed for %s: %s", key, err)
         state["mumimo"] = None
         try:
             state["mumimo"] = self.get_mumimo_status()
-        except (ZTEConnectionError, ZTECommandError) as err:
+        except (ZTEConnectionError, ZTECommandError, ValueError, TypeError) as err:
             _LOGGER.debug("MU-MIMO endpoint unavailable: %s", err)
         return state
 
@@ -1105,7 +1136,7 @@ class ZTERouterClient:
         for key, reader in readers.items():
             try:
                 state[key] = reader()
-            except (ZTEConnectionError, ZTECommandError) as err:
+            except (ZTEConnectionError, ZTECommandError, ValueError, TypeError) as err:
                 # leave the key out entirely: the coordinator merges onto the
                 # previous payload, so a single failed endpoint keeps the last
                 # known value instead of flashing its entities "unavailable"
@@ -1113,7 +1144,7 @@ class ZTERouterClient:
         state["mumimo"] = None
         try:
             state["mumimo"] = self.get_mumimo_status()
-        except (ZTEConnectionError, ZTECommandError) as err:
+        except (ZTEConnectionError, ZTECommandError, ValueError, TypeError) as err:
             _LOGGER.debug("MU-MIMO endpoint unavailable: %s", err)
         return state
 
@@ -1349,6 +1380,13 @@ class ZTERouterClient:
         self._token_from_login = False
         try:
             self._session.cookies.clear()
+        except Exception:  # pragma: no cover - defensive
+            pass
+
+    def close(self) -> None:
+        """Release the underlying HTTP session (call on unload)."""
+        try:
+            self._session.close()
         except Exception:  # pragma: no cover - defensive
             pass
 
