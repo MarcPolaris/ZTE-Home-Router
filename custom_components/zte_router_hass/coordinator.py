@@ -1,6 +1,7 @@
 """Data update coordinator for ZTE Router."""
 from __future__ import annotations
 
+import asyncio
 import logging
 from datetime import timedelta
 from typing import Any
@@ -45,8 +46,18 @@ class ZTEDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self.client = client
         self.entry = entry
         self._cycle = 0
+        # one WiFi write at a time for the whole integration: every switch
+        # re-submits a full form, so two switches toggled at once (UI or
+        # automation) would build their form from the same stale snapshot
+        # and the later submission would silently undo the earlier one
+        self._apply_lock = asyncio.Lock()
         full_interval = entry.options.get(CONF_FULL_INTERVAL, DEFAULT_FULL_INTERVAL)
         self._slow_every = max(1, round(full_interval / max(1, scan_interval)))
+
+    @property
+    def apply_lock(self) -> asyncio.Lock:
+        """Serialise write operations that submit a whole config form."""
+        return self._apply_lock
 
     @property
     def device_name(self) -> str:

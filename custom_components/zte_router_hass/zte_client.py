@@ -438,11 +438,14 @@ class ZTERouterClient:
             raise ZTECommandError("GetPassword returned no KeyPassphrase")
         plaintext = self._decode_para(encrypted, token_used)
         # refuse garbage: a token mismatch decodes to replacement chars /
-        # control bytes, and writing that back would kill the whole Wi-Fi
+        # control bytes, and writing that back would kill the whole Wi-Fi.
+        # An empty string is legitimate though: open (no-password) guest /
+        # compat networks report an empty KeyPassphrase, so only bound the
+        # length when there actually is a passphrase
         if (
             "\ufffd" in plaintext
             or any(not ch.isprintable() for ch in plaintext)
-            or not 5 <= len(plaintext) <= 64
+            or (plaintext and not 5 <= len(plaintext) <= 64)
         ):
             raise ZTECommandError(
                 "GetPassword decryption failed (token mismatch?); "
