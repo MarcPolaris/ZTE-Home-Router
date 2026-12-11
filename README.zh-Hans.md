@@ -2,10 +2,10 @@
 
 # 中兴家用路由器
 
-**A first-class Home Assistant integration for ZTE home Wi-Fi routers**<br>
-**中兴家用路由器 · Home Assistant 深度集成**
+**中兴家用路由器 · Home Assistant 深度集成**<br>
+**A first-class Home Assistant integration for ZTE home Wi-Fi routers**
 
-*Local-first · No cloud · No MQTT · No firmware modification*
+*本地优先 · 无云依赖 · 无 MQTT · 无需改固件*
 
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://github.com/hacs/integration)
 [![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2025.10%2B-41BDF5.svg)](https://www.home-assistant.io/)
