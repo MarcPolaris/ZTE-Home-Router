@@ -19,7 +19,7 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from .const import DOMAIN
 from .coordinator import ZTEDataUpdateCoordinator
-from .entity import ZTEEntity, dig, uptime_to_datetime
+from .entity import ZTEEntity, dig
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -27,13 +27,26 @@ class ZTESensorDescription(SensorEntityDescription):
     value_fn: Callable[[dict[str, Any]], Any] = lambda data: None
 
 
+def _format_duration(seconds: Any) -> str | None:
+    """秒数格式化成「X 天 X 小时 X 分钟 X 秒」，与路由器 Web 页面显示一致。"""
+    try:
+        total = int(float(seconds))
+    except (TypeError, ValueError):
+        return None
+    if total < 0:
+        return None
+    days, rem = divmod(total, 86400)
+    hours, rem = divmod(rem, 3600)
+    minutes, secs = divmod(rem, 60)
+    return f"{days} 天 {hours} 小时 {minutes} 分钟 {secs} 秒"
+
+
 SENSORS: tuple[ZTESensorDescription, ...] = (
     # ---------------- 状态监控类 ----------------
     ZTESensorDescription(
         key="uptime",
         translation_key="uptime",
-        device_class=SensorDeviceClass.TIMESTAMP,
-        value_fn=lambda d: uptime_to_datetime(dig(d, "device", "uptime_seconds")),
+        value_fn=lambda d: _format_duration(dig(d, "device", "uptime_seconds")),
     ),
     ZTESensorDescription(
         key="wan_status",
@@ -59,8 +72,7 @@ SENSORS: tuple[ZTESensorDescription, ...] = (
     ZTESensorDescription(
         key="wan_uptime",
         translation_key="wan_uptime",
-        device_class=SensorDeviceClass.TIMESTAMP,
-        value_fn=lambda d: uptime_to_datetime(dig(d, "wan", "wan1", "wan_uptime_seconds")),
+        value_fn=lambda d: _format_duration(dig(d, "wan", "wan1", "wan_uptime_seconds")),
     ),
     ZTESensorDescription(
         key="ipv6_status",

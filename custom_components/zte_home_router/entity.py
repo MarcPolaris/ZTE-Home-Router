@@ -1,7 +1,6 @@
 """Shared helpers for ZTE Router entities."""
 from __future__ import annotations
 
-from datetime import datetime, timedelta, timezone
 from typing import Any
 
 from homeassistant.core import callback
@@ -11,21 +10,6 @@ from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from .const import DOMAIN, MANUFACTURER
 from .coordinator import ZTEDataUpdateCoordinator
 
-
-def uptime_to_datetime(seconds: float | int | None) -> datetime | None:
-    """Convert an uptime in seconds to the boot time as a datetime.
-
-    The boot time is truncated to the minute: the router only reports whole
-    seconds, so an exact value drifts by a second or two on every poll and
-    would write a new state (and a recorder row) every few seconds.
-    """
-    if not seconds:
-        return None
-    try:
-        boot = datetime.now(timezone.utc) - timedelta(seconds=float(seconds))
-        return boot.replace(second=0, microsecond=0)
-    except (TypeError, ValueError):
-        return None
 
 
 def build_device_info(coordinator: ZTEDataUpdateCoordinator) -> DeviceInfo:
