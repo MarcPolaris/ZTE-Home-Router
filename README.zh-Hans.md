@@ -149,7 +149,9 @@ flowchart LR
 
 **手动安装**
 
-将 `custom_components/zte_router_hass` 复制到 HA 的 `config/custom_components/` 目录并重启。
+将 `custom_components/zte_home_router` 复制到 HA 的 `config/custom_components/` 目录并重启。
+
+> **从 v1.x 升级（破坏性变更）**：集成标识由 `zte_router_hass` 改为 `zte_home_router`。v1.x 的配置条目和实体不会自动迁移——请先删除旧版集成，安装 v2.0.0 后重新添加路由器。引用旧实体的自动化、区域、设备名需要重新指向。日志标签变为 `zte_home_router`。
 
 ## 配置
 
@@ -266,7 +268,7 @@ script:
 ```yaml
 logger:
   logs:
-    custom_components.zte_router_hass: debug
+    custom_components.zte_home_router: debug
 ```
 
 ## 致谢与免责

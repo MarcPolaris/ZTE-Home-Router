@@ -1,7 +1,7 @@
 """Constants for the ZTE Router integration."""
 from __future__ import annotations
 
-DOMAIN = "zte_router_hass"
+DOMAIN = "zte_home_router"
 MANUFACTURER = "ZTE"
 
 CONF_HOST = "host"

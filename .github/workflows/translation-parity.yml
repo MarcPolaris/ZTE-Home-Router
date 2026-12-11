@@ -6,14 +6,14 @@ name: Translation parity
 on:
   push:
     paths:
-      - "custom_components/zte_router_hass/strings.json"
-      - "custom_components/zte_router_hass/translations/**"
+      - "custom_components/zte_home_router/strings.json"
+      - "custom_components/zte_home_router/translations/**"
       - "scripts/check_translation_parity.py"
       - ".github/workflows/translation-parity.yml"
   pull_request:
     paths:
-      - "custom_components/zte_router_hass/strings.json"
-      - "custom_components/zte_router_hass/translations/**"
+      - "custom_components/zte_home_router/strings.json"
+      - "custom_components/zte_home_router/translations/**"
       - "scripts/check_translation_parity.py"
       - ".github/workflows/translation-parity.yml"
   workflow_dispatch:

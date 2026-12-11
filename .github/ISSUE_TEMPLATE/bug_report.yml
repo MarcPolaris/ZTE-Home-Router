@@ -94,8 +94,8 @@ body:
     attributes:
       label: Relevant log / 相关日志
       description: |
-        Settings → System → Logs, filter by `zte_router_hass`. Enable debug logging under the integration's ⋮ menu if needed.
-        设置 → 系统 → 日志，筛选 `zte_router_hass`。需要更多细节时，在集成卡片的 ⋮ 菜单里打开调试日志。
+        Settings → System → Logs, filter by `zte_home_router`. Enable debug logging under the integration's ⋮ menu if needed.
+        设置 → 系统 → 日志，筛选 `zte_home_router`。需要更多细节时，在集成卡片的 ⋮ 菜单里打开调试日志。
       render: text
     validations:
       required: false

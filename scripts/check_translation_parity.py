@@ -22,7 +22,7 @@ import re
 import sys
 from pathlib import Path
 
-COMPONENT = Path(__file__).resolve().parent.parent / "custom_components" / "zte_router_hass"
+COMPONENT = Path(__file__).resolve().parent.parent / "custom_components" / "zte_home_router"
 BASE = COMPONENT / "strings.json"
 EN = COMPONENT / "translations" / "en.json"
 TRANSLATIONS = COMPONENT / "translations"
