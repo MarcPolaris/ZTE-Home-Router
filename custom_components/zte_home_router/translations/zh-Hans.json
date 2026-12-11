@@ -45,7 +45,7 @@
   "entity": {
     "sensor": {
       "uptime": {
-        "name": "运行时间"
+        "name": "运行时长"
       },
       "wan_status": {
         "name": "WAN 连接状态"

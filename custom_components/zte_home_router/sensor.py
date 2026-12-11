@@ -28,7 +28,7 @@ class ZTESensorDescription(SensorEntityDescription):
 
 
 def _format_duration(seconds: Any) -> str | None:
-    """秒数格式化成「X 天 X 小时 X 分钟 X 秒」，与路由器 Web 页面显示一致。"""
+    """秒数格式化：≥1 天显示「X天 X小时」，不足 1 天显示「X小时」，不足 1 小时显示「X分钟」。"""
     try:
         total = int(float(seconds))
     except (TypeError, ValueError):
@@ -37,8 +37,12 @@ def _format_duration(seconds: Any) -> str | None:
         return None
     days, rem = divmod(total, 86400)
     hours, rem = divmod(rem, 3600)
-    minutes, secs = divmod(rem, 60)
-    return f"{days} 天 {hours} 小时 {minutes} 分钟 {secs} 秒"
+    minutes = rem // 60
+    if days:
+        return f"{days}天 {hours}小时"
+    if hours:
+        return f"{hours}小时"
+    return f"{minutes}分钟"
 
 
 SENSORS: tuple[ZTESensorDescription, ...] = (
